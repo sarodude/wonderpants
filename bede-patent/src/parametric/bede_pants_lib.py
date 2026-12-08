@@ -634,6 +634,28 @@ class Model(object):
             return K.translate(shape, (0, dy if g == 'W' else -dy, s1[2] - s0[2]))
         return shape
 
+    def world_motion(self, name, beta_deg, sol=None):
+        """rigid motion of a part in FreeCAD world space (mm, nose toward -Y):
+        ('rot', axis, deg, centre) or ('move', vector) or None.  World = model mirrored in y, scaled to mm,
+        so rotations about y keep their angle and rotations about x change sign."""
+        p = self.P
+        gR, gL, th = sol if sol is not None else self.solve(beta_deg)
+        g = GROUPS.get(name)
+        if g == 'R':
+            return ('rot', (0, 1, 0), math.degrees(gR), (0, 0, p['piv_z'] * IN))
+        if g == 'L':
+            return ('rot', (0, 1, 0), math.degrees(gL), (0, 0, p['piv_z'] * IN))
+        if g == 'S':
+            return ('rot', (1, 0, 0), -math.degrees(th), (0, -self.shaft_y * IN, p['shaft_z'] * IN))
+        if g == 'SA':
+            return ('rot', (1, 0, 0), math.degrees(th), (0, -(2 * self.ym - self.shaft_y) * IN, p['shaft_z'] * IN))
+        if g in ('W', 'WA'):
+            s0 = self.stud0()
+            s1 = self.rot_x_about(s0, self.shaft_y, p['shaft_z'], th)
+            dy = (s1[1] - s0[1]) * (1 if g == 'W' else -1)
+            return ('move', (0, -dy * IN, (s1[2] - s0[2]) * IN))
+        return None
+
     def posed(self, parts, beta_deg):
         sol = self.solve(beta_deg)
         out = {n: self.pose_one(n, s, beta_deg, sol) for n, s in parts.items()}
@@ -748,6 +770,30 @@ def get_model_and_parts(geom_obj):
     return hit
 
 
+_WORLD = {}
+
+
+def get_world_shape(geom_obj, role):
+    m, parts = get_model_and_parts(geom_obj)
+    key = (id(parts), role)
+    s = _WORLD.get(key)
+    if s is None:
+        s = _WORLD[key] = m.K.to_world(parts[role])
+    return s
+
+
+def placement_of(motion):
+    import FreeCAD as App
+    if motion is None:
+        return App.Placement()
+    if motion[0] == 'move':
+        return App.Placement(App.Vector(*motion[1]), App.Rotation())
+    _, axis, deg, c = motion
+    rot = App.Rotation(App.Vector(*axis), deg)
+    cv = App.Vector(*c)
+    return App.Placement(cv - rot.multVec(cv), rot)      # rotate about centre c
+
+
 class BedeGeometry(object):
     """holds the geometry parameters (bound to the Params spreadsheet) and builds the parts"""
     def __init__(self, obj):
@@ -797,18 +843,22 @@ class BedePart(object):
             m, parts = get_model_and_parts(obj.Source)
             role = obj.Role
             beta = float(obj.DoorAngle) if role in GROUPS else 0.0
+            import FreeCAD as App
             if role.startswith('Link'):
                 if role.endswith('_Aft') and 'Lever24_Aft' not in parts:
                     obj.Shape = Part.Shape()
                     return
                 A, B = m.link_points(beta)[role]
-                s = m.link_shape(A, B)
-            elif role in parts:
-                s = m.pose_one(role, parts[role], beta)
-            else:
+                obj.Shape = m.K.to_world(m.link_shape(A, B))
+                obj.Placement = App.Placement()
+                return
+            if role not in parts:
                 obj.Shape = Part.Shape()
                 return
-            obj.Shape = m.K.to_world(s)
+            # FreeCAD positions a part's shape by the object's Placement during recompute, so the shape
+            # stays fixed (door-closed position) and the motion goes into Placement.
+            obj.Shape = get_world_shape(obj.Source, role)
+            obj.Placement = placement_of(m.world_motion(role, beta))
         except ValueError as e:      # linkage out of reach
             import FreeCAD
             FreeCAD.Console.PrintWarning('Bede pants: %s\n' % e)
