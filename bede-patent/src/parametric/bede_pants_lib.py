@@ -37,7 +37,7 @@ PARAMS = [
 
     ('shaft_fwd', 2.55, '(inches)', 'Linkage', 'Cross shaft 33 distance ahead of bulkhead 17 front face (mirrored at the rear)'),
     ('shaft_z', 1.6, '(inches)', 'Linkage', 'Cross shaft height'),
-    ('Ls', 1.5, '(inches)', 'Linkage', 'Shaft lever 34/35 length'),
+    ('shaft_lever_len', 1.5, '(inches)', 'Linkage', 'Shaft lever 34/35 length'),
     ('link_fwd', 1.05, '(inches)', 'Linkage', 'Plane of links 36/37, ahead of bulkhead 17 front face'),
     ('act_L', 1.5, '(inches)', 'Linkage', 'Actuator arm 56 length (cable pulls its tip)'),
 
@@ -54,7 +54,7 @@ PARAMS = [
     ('tail_bot_rise', 11.0, '(inches)', 'Fairing', 'How far the bottom line sweeps up to the tail'),
     ('tail_top_drop', 0.8, '(inches)', 'Fairing', 'How far the top line drops to the tail'),
     ('tail_width_loss', 0.85, '(fraction)', 'Fairing', 'Fraction of width lost by the tail end (0..0.95)'),
-    ('t', 0.060, '(inches)', 'Fairing', 'Shell and door thickness (patent: about 0.060 in)'),
+    ('shell_t', 0.060, '(inches)', 'Fairing', 'Shell and door thickness (patent: about 0.060 in)'),
 
     ('tire_R', 7.0, '(inches)', 'Wheel', 'Tire radius (assumed 5.00-5 class, about 14 in OD)'),
     ('tire_W', 5.0, '(inches)', 'Wheel', 'Tire width'),
@@ -413,7 +413,7 @@ class Model(object):
     def key_points(self):
         p = self.P
         a30 = math.radians(30)
-        A0 = (p['arm_x'], self.shaft_y - p['Ls'] * math.cos(a30), p['shaft_z'] - p['Ls'] * math.sin(a30))
+        A0 = (p['arm_x'], self.shaft_y - p['shaft_lever_len'] * math.cos(a30), p['shaft_z'] - p['shaft_lever_len'] * math.sin(a30))
         B0 = (p['arm_x'], self.link_y, p['piv_z'] + p['arm_dz'])
         return A0, B0
 
@@ -463,7 +463,7 @@ class Model(object):
     # ---------- build all parts at door angle 0 (model space, inches) ----------
     def build(self):
         p, K = self.P, self.K
-        t = p['t']
+        t = p['shell_t']
         st = self.stations
         outer = self.loft(0.0, st)
         inner_st = st[1:-1] + [p['tail_y'] + 0.06]
@@ -844,7 +844,10 @@ def create_document(name='BedeWheelPants'):
         r = i + 2
         sheet.set('A%d' % r, k)
         sheet.set('B%d' % r, repr(float(v)))
-        sheet.setAlias('B%d' % r, k)
+        try:
+            sheet.setAlias('B%d' % r, k)
+        except Exception as e:
+            raise RuntimeError('spreadsheet refused alias %r: %s' % (k, e))
         sheet.set('C%d' % r, unit)
         sheet.set('D%d' % r, grp)
         sheet.set('E%d' % r, desc)
