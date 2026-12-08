@@ -204,6 +204,14 @@ class Sections(object):
         return p[1]
 
 
+def _warn(msg):
+    try:
+        import FreeCAD
+        FreeCAD.Console.PrintWarning('Fairing doors: %s\n' % msg)
+    except ImportError:
+        print('WARNING:', msg)
+
+
 # --------------------------------------------------------------------------------------------
 # Kernel adapters
 # --------------------------------------------------------------------------------------------
@@ -420,7 +428,14 @@ class Model(object):
 
     # ---------- shape of the fairing ----------
     def loft(self, offset, stations):
-        ws = [self.K.spline_wire([(x, y, z) for x, z in self.sec.poly(y, offset)]) for y in stations]
+        # each section's spline starts on the side wall a little above the hinge line (not on the
+        # centre plane where the doors split, nor on a door seam), so no boolean meets a spline seam
+        k0 = int(round(N_ANG * 100.0 / 360.0))
+        ws = []
+        for y in stations:
+            pts = self.sec.poly(y, offset)
+            pts = pts[k0:] + pts[:k0]
+            ws.append(self.K.spline_wire([(x, y, z) for x, z in pts]))
         return self.K.loft(ws)
 
     def seam_point(self, y, phi_deg=None):
@@ -553,6 +568,11 @@ class Model(object):
         phi = p['seam_deg']
         opening = self.wedge(phi, p['open_y_aft'], p['open_y_fwd'])
         doors = K.common(skin, opening)
+        v_skin, v_doors = K.volume(skin), K.volume(doors)
+        if v_doors < 0.01 * v_skin:
+            raise RuntimeError('door cut failed: the opening produced no door material '
+                               '(skin %.1f in3, doors %.3f in3)' % (v_skin, v_doors))
+        doors_plain = doors
         # Door-edge relief: as a door starts to swing, the inner corner of its edge moves straight into
         # the fixed shell edge until the shell's curvature carries the wall away. A stepped bevel on the
         # inside of the edge (outer skin stays flush) removes exactly that corner.
@@ -564,6 +584,10 @@ class Model(object):
                              self.wedge(phi - rel * (k + 1) / N, p['open_y_aft'] - 1, p['open_y_fwd'] + 1))
                 deep = outer if k == 0 else self.loft(t * k / N, st)
                 doors = K.clean(K.cut(doors, K.common(band, deep)))
+            if K.volume(doors) < 0.8 * v_doors or not K.is_valid(doors):
+                _warn('door edge bevel failed in this CAD kernel; doors built without it '
+                      '(they may rub the shell in the first few degrees)')
+                doors = doors_plain
         door_R = K.common(doors, self.box(0, 20, -40, 40, -30, 30))     # door 20
         door_L = K.common(doors, self.box(-20, 0, -40, 40, -30, 30))    # door 21
 
@@ -572,6 +596,9 @@ class Model(object):
         s1 = (s0[0] - 8.4, 0.0, 11.2)
         strut = self.cyl(0.6, s0, s1)
         fixed = K.cut(K.cut(skin, opening), self.cyl(0.68, s0, s1))
+        if K.volume(fixed) > K.volume(skin) - 0.5 * v_doors:
+            raise RuntimeError('door cut failed: the opening was not removed from the shell '
+                               '(skin %.1f in3, shell after cut %.1f in3)' % (v_skin, K.volume(fixed)))
 
         def bulkhead(y0):
             slab = K.common(inner, self.box(-20, 20, y0, y0 + p['bh_t'], -30, 30))
