@@ -19,10 +19,10 @@ IN = 25.4
 # --------------------------------------------------------------------------------------------
 PARAMS = [
     ('door_open_deg', 0.0, '(degrees)', 'Motion', 'Current door angle (0 = closed). The slider sets this.'),
-    ('beta_max', 53.5, '(degrees)', 'Motion', 'Slider / animation limit. Use "Find max opening" to see what is clear.'),
+    ('beta_max', 44.5, '(degrees)', 'Motion', 'Slider / animation limit. Use "Find max opening" to see what is clear.'),
     ('rear_mech', 1.0, '(1 or 0)', 'Motion', '1 = add the rear (bulkhead 18) door mechanism, 0 = patent-style front only'),
 
-    ('seam_deg', 60.0, '(degrees)', 'Doors', 'Door size: seam angle from straight down at the hinge line. On this fairing 60 opens to 54 deg; 67 shows more tire but opens 45; 74 jams'),
+    ('seam_deg', 66.0, '(degrees)', 'Doors', 'Door size: seam angle from straight down at the hinge line. Resized fairing: 66 opens to 45 deg (4.1 in tire below seam); 60 opens 46.5 (3.4 in)'),
     ('open_y_fwd', 9.5, '(inches)', 'Doors', 'Front end of door opening (fwd of axle). Must be ahead of bulkhead 17 front face'),
     ('open_y_aft', -9.5, '(inches)', 'Doors', 'Rear end of door opening (aft of axle is negative)'),
     ('seam_relief_deg', 4.0, '(degrees)', 'Doors', 'Bevel on the inside of the door edges so they can start to swing without rubbing the fixed shell (0 = sharp edge)'),
@@ -46,8 +46,11 @@ PARAMS = [
     ('bh_t', 0.5, '(inches)', 'Bulkheads', 'Bulkhead thickness (patent: about 0.5 in)'),
 
     ('axle_station_mm', 20.077, '(mm)', 'Fairing', 'Axle position along the pant in your mold coordinates (Z); default = widest section'),
-    ('axle_above_split_mm', 0.0, '(mm)', 'Fairing', 'Axle height above the top/bottom split plane'),
-    ('fairing_scale', 1.0, '(factor)', 'Fairing', 'Extra scale on the fairing shape (1 = your scaled version)'),
+    ('fit_to_tire', 1.0, '(1 or 0)', 'Fairing', '1 = scale the fairing and set axle height from the tire and the two clearances below; 0 = use fairing_scale and axle_above_split_mm'),
+    ('tire_top_clear', 0.75, '(inches)', 'Fairing', 'Gap from top of tire to inside of fairing (fit_to_tire = 1)'),
+    ('tire_bottom_clear', 0.25, '(inches)', 'Fairing', 'Gap from bottom of tire to inside of closed doors (fit_to_tire = 1)'),
+    ('axle_above_split_mm', 0.0, '(mm)', 'Fairing', 'Axle height above the top/bottom split plane, real mm (used when fit_to_tire = 0)'),
+    ('fairing_scale', 1.0, '(factor)', 'Fairing', 'Scale on the fairing shape, 1 = your scaled version (used when fit_to_tire = 0)'),
     ('shell_t', 0.110, '(inches)', 'Fairing', 'Shell and door wall (0.110 in = 2.8 mm, your print wall)'),
     ('tire_R', 7.0, '(inches)', 'Wheel', 'Tire radius (ASSUMED 5.00-5, about 14 in OD)'),
     ('tire_W', 5.0, '(inches)', 'Wheel', 'Tire width'),
@@ -144,7 +147,7 @@ class Sections(object):
             y = (Zm - axle_z_mm) * scale / IN
             half = [(p[0] * scale / IN, (split_y_mm - p[1]) * scale / IN) for p in sec]   # half above split
             full = half + [(x, -z) for (x, z) in reversed(half)]                       # mirror below
-            dz0 = -axle_up_mm * scale / IN                                              # axle above split
+            dz0 = -axle_up_mm / IN                                                      # axle above split (real mm)
             full = [(x, z + dz0) for (x, z) in full]
             rs = []
             cz = dz0                                                                    # sample about split-plane centre
@@ -423,7 +426,14 @@ class Model(object):
         self.ym = (self.y17f + p['bh18_y']) / 2.0              # front<->rear mirror plane
         self.shaft_y = self.y17f + p['shaft_fwd']
         self.link_y = self.y17f + p['link_fwd']
-        self.sec = Sections(HALF_SECTIONS_MM, SPLIT_Y_MM, p['axle_station_mm'], p['axle_above_split_mm'], p['fairing_scale'])
+        scale, up_mm = p['fairing_scale'], p['axle_above_split_mm']
+        if p['fit_to_tire'] >= 0.5:
+            # inside half-height h0*s - t must be R + mean clearance; axle sits (bot - top)/2 above split
+            h0 = -Sections(HALF_SECTIONS_MM, SPLIT_Y_MM, p['axle_station_mm']).bottom_z(0.0)
+            scale = (p['tire_R'] + 0.5 * (p['tire_top_clear'] + p['tire_bottom_clear']) + p['shell_t']) / h0
+            up_mm = 0.5 * (p['tire_bottom_clear'] - p['tire_top_clear']) * IN
+        self.scale, self.axle_up_mm = scale, up_mm
+        self.sec = Sections(HALF_SECTIONS_MM, SPLIT_Y_MM, p['axle_station_mm'], up_mm, scale)
         self.stations = list(self.sec.stations)
 
     # ---------- shape of the fairing ----------

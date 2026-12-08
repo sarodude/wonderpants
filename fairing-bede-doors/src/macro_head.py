@@ -26,8 +26,9 @@
 #   You can save the document. The part definitions live in fairing_doors_lib.py, which this
 #   macro writes into your FreeCAD macro folder; keep it there or a reopened file can't rebuild.
 #
-# ASSUMPTIONS (change them in Params): 5.00-5 tire (14 in); axle on the top/bottom split plane at
-# the widest section (axle_station_mm); 2.8 mm walls. Mechanism sizes are the Bede ones, scaled
+# ASSUMPTIONS (change them in Params): 5.00-5 tire (14 in). The fairing is scaled and the axle placed
+# to give 0.75 in over the tire and 0.25 in under it (fit_to_tire, tire_top_clear, tire_bottom_clear);
+# axle at the widest section (axle_station_mm); 2.8 mm walls. Mechanism sizes are the Bede ones, scaled
 # from the patent drawings. The fairing shape itself comes from your mold (19 sections, scaled set).
 # Rubber seal strips 73/74 are modelled but allowed to touch in the clash checks (they flex).
 # Not tested inside FreeCAD by its author (FreeCAD wasn't available); errors go to the Report view.
