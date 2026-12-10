@@ -33,29 +33,42 @@ IN = 25.4
 # Parameters: (key, default, unit, group, description).  Lengths in inches.
 # --------------------------------------------------------------------------------------------
 PARAMS = [
-    ('door_open_deg', 0.0, '(degrees)', 'Motion', 'DRIVE CRANK rotation from closed-and-locked (0) to open-and-locked (about 221). The slider sets this.'),
-    ('beta_max', 220.8, '(degrees)', 'Motion', 'Slider / animation limit (full crank travel; the model clamps to it).'),
+    ('door_open_deg', 0.0, '(degrees)', 'Motion', 'DRIVE CRANK rotation from closed-and-locked (0) to open-and-locked (about 210). The slider sets this.'),
+    ('beta_max', 209.5, '(degrees)', 'Motion', 'Slider / animation limit (full crank travel; the model clamps to it).'),
 
     ('link_L', 3.25, '(inches)', 'Clamshell', 'Link length = how far each shell moves out AND up at 90 deg'),
     ('link_preset_deg', 18.0, '(degrees)', 'Clamshell', 'Closed links lean this far inboard, so the shells first move out and slightly DOWN, clearing the split line before they rise'),
-    ('pivT_x', 3.1, '(inches)', 'Clamshell', 'Outer link pivot: distance out from the centreline'),
-    ('pivT_dz', -0.55, '(inches)', 'Clamshell', 'Outer link pivot: height relative to the split line'),
-    ('pivI_dx', -1.2, '(inches)', 'Clamshell', 'Inner link pivot, relative to the outer one (sideways). Keep the pair from lining up with the links'),
-    ('pivI_dz', -0.8, '(inches)', 'Clamshell', 'Inner link pivot, relative to the outer one (height)'),
-    ('rocker_arm', 1.3, '(inches)', 'Drive & locks', 'Rocker arm on each driven outer link'),
-    ('rocker_arm_deg', 258.0, '(degrees)', 'Drive & locks', 'Rocker arm direction when closed, measured from straight up toward outboard'),
-    ('crank_x', 1.5, '(inches)', 'Drive & locks', 'Crank shaft: distance out from the centreline (crank radius and coupler length are worked out so its dead centres fall exactly at closed and open)'),
-    ('crank_dz', -0.45, '(inches)', 'Drive & locks', 'Crank shaft height relative to the split line'),
-    ('pinion_r', 0.6, '(inches)', 'Drive & locks', 'Pinion pitch radius (rack travel = pinion_r x crank turn)'),
+    ('pivT_x', 3.125, '(inches)', 'Clamshell', 'Outer link pivot: distance out from the centreline'),
+    ('pivT_dz', -0.5, '(inches)', 'Clamshell', 'Outer link pivot: height relative to the split line'),
+    ('pivI_dx', -1.25, '(inches)', 'Clamshell', 'Inner link pivot, relative to the outer one (sideways). Keep the pair from lining up with the links'),
+    ('pivI_dz', -1.0, '(inches)', 'Clamshell', 'Inner link pivot, relative to the outer one (height)'),
+    ('rocker_arm', 1.25, '(inches)', 'Drive & locks', 'Rocker arm on each driven outer link'),
+    ('rocker_arm_deg', 250.0, '(degrees)', 'Drive & locks', 'Rocker arm direction when closed, measured from straight up toward outboard'),
+    ('rack_spacer', 0.25, '(inches)', 'Drive & locks', 'G-10 spacer between the two back-to-back racks. Sets the crank shafts at x = +/-(rack pitch height + spacer/2 + pinion pitch radius) = 1.175 in (crank radius and coupler length are then worked out so the dead centres fall just past closed and open)'),
+    ('crank_dz', -0.5, '(inches)', 'Drive & locks', 'Crank shaft height relative to the split line'),
+    ('pinion_r', 0.6, '(inches)', 'Hardware', 'Pinion pitch radius. McMaster 5172T57: 20 pitch, 20 deg, 24 teeth, 1.2 in pitch dia, 1/2 in bore (rack travel = pinion_r x crank turn)'),
+    ('pinion_od', 1.3, '(inches)', 'Hardware', 'Pinion outside diameter (5172T57)'),
+    ('pinion_face', 0.5, '(inches)', 'Hardware', 'Pinion face width (5172T57)'),
+    ('pinion_hub_d', 0.92, '(inches)', 'Hardware', 'Pinion hub diameter (5172T57)'),
+    ('pinion_hub_w', 0.44, '(inches)', 'Hardware', 'Pinion hub width (5172T57)'),
+    ('rack_pitch_ht', 0.45, '(inches)', 'Hardware', 'Rack back-to-pitch-line height. McMaster 5174T1: 20 pitch, 1/2 x 1/2 in, 2 ft (cut to length)'),
+    ('rack_ht', 0.5, '(inches)', 'Hardware', 'Rack height, back to tooth tips (5174T1)'),
+    ('shaft_d', 0.5, '(inches)', 'Hardware', 'Crank shaft (McMaster 1346K17, 1/2 in rotary shaft) in 1/2 x 5/8 flanged bronze bushings (6338K572)'),
+    ('pin_d', 0.3125, '(inches)', 'Hardware', 'All pivot pins: 5/16 in shoulder screws (McMaster 91259A-series, 1/4-20 thread) in 5/16 x 7/16 flanged bronze bushings (6338K453)'),
+    ('plate_t', 0.25, '(inches)', 'Hardware', 'Plate parts (links, rocker arms, couplers, cranks, ribs, brackets): 1/4 in G-10 (McMaster 85345K214, 12 x 12 in)'),
+    ('layer_gap', 0.125, '(inches)', 'Hardware', 'Gap between plate layers: room for the 1/16 in bushing flange on one side and the 1/8 in of 3/8 in-long bushing that sticks out of a 1/4 in plate on the other'),
+    ('link_w', 0.75, '(inches)', 'Hardware', 'Width of links, cranks and rocker arms (round ends)'),
+    ('coupler_w', 0.75, '(inches)', 'Hardware', 'Width of couplers'),
+    ('vent_area', 2.0, '(sq in)', 'Vents', 'Total vent slot area per pant, at the suction peak on the upper half (pulls the shells closed in flight). 0 = no vents'),
     ('overcentre_deg', 10.0, '(degrees)', 'Drive & locks', 'How far each crank runs past its dead centre onto its stop, at both ends. The dead centres are set just PAST closed and open, so the locked positions are exactly closed and open and unlocking means squeezing back through a small preload'),
     ('rear_drive', 1.0, '(1 or 0)', 'Drive & locks', '1 = a second, mirrored drive and lock at the rear bulkhead (own rack and cable); 0 = front drive only, rear links passive'),
-    ('keel_gap', 0.04, '(inches)', 'Clamshell', 'Gap between the two shells at the keel (the rubber keel strip bridges it; it takes the lock preload)'),
+    ('keel_gap', 0.06, '(inches)', 'Clamshell', 'Gap between the two shells at the keel (the rubber keel strip bridges it; it takes the lock preload)'),
     ('split_gap', 0.012, '(inches)', 'Clamshell', 'Gap between the shells and the upper half at the split line'),
-    ('tail_station_y', -11.5, '(inches)', 'Clamshell', 'Third (tail) link station, aft face of its bulkhead (negative = aft of axle); must have room for the links'),
+    ('tail_station_y', -11.6, '(inches)', 'Clamshell', 'Third (tail) link station, aft face of its bulkhead (negative = aft of axle); must have room for the links'),
     ('tail_links', 1.0, '(1 or 0)', 'Clamshell', '1 = third link station in the tail (recommended), 0 = front and rear only'),
 
     ('bh17_y', 7.6, '(inches)', 'Bulkheads', 'Front bulkhead: position of its aft face'),
-    ('bh18_y', -8.1, '(inches)', 'Bulkheads', 'Rear bulkhead: position of its aft face'),
+    ('bh18_y', -7.75, '(inches)', 'Bulkheads', 'Rear bulkhead: position of its aft face'),
     ('bh_t', 0.5, '(inches)', 'Bulkheads', 'Bulkhead thickness'),
 
     ('axle_station_mm', 20.077, '(mm)', 'Fairing', 'Axle position along the pant in your mold coordinates (Z); default = widest section'),
@@ -513,8 +526,15 @@ class Model(object):
         """y-ranges of the layers at a station: bracket, links, rib, drive (moving away from the bulkhead)"""
         def rng(a, b):
             return (face + d * a, face + d * b) if d > 0 else (face + d * b, face + d * a)
-        return dict(bracket=rng(0.0, 0.19), links=rng(0.25, 0.44), rib=rng(0.50, 0.69), arm=rng(0.75, 0.94),
-                    coupler=rng(1.00, 1.19), crank=rng(1.25, 1.44), gear=rng(1.50, 1.69), support=rng(1.75, 1.94))
+        p = self.P
+        t, g = p['plate_t'], p['layer_gap']
+        out, z = {}, 0.0
+        for nm, th, gap in (('bracket', t, g), ('links', t, g), ('rib', t, g), ('arm', t, g), ('coupler', t, g),
+                            ('crank', t, g), ('bearing', t, g), ('hub', p['pinion_hub_w'], 0.0), ('gear', p['pinion_face'], g),
+                            ('support', t, 0.0)):
+            out[nm] = rng(z, z + th)
+            z += th + gap
+        return out
 
     # ---------- kinematics ----------
     @staticmethod
@@ -571,7 +591,7 @@ class Model(object):
 
     def _drive_geometry(self):
         p = self.P
-        self.C = (p['crank_x'], self.zs + p['crank_dz'])
+        self.C = (p['rack_pitch_ht'] + p['rack_spacer'] / 2 + p['pinion_r'], self.zs + p['crank_dz'])
         C = self.C
         Ac, Ao = self.rocker_tip(-self.dc), self.rocker_tip(self.swing_max() + self.do)
         d1, d2 = math.dist(C, Ac), math.dist(C, Ao)
@@ -582,7 +602,7 @@ class Model(object):
         Ls = sorted([r, c, p['rocker_arm'], g])
         if Ls[0] != r or Ls[0] + Ls[3] > Ls[1] + Ls[2]:
             raise RuntimeError('drive geometry is not a crank-rocker (crank %.2f, coupler %.2f, arm %.2f, ground %.2f); '
-                               'change crank_x / crank_dz / rocker_arm' % (r, c, p['rocker_arm'], g))
+                               'change rack_spacer / crank_dz / rocker_arm' % (r, c, p['rocker_arm'], g))
         def unit(P, Q):
             d = math.dist(P, Q)
             return ((Q[0] - P[0]) / d, (Q[1] - P[1]) / d)
@@ -736,7 +756,7 @@ class Model(object):
     def coupler_shape(self, A, B, name='CouplerR'):
         stn = 'R' if name.endswith('_Aft') else 'F'
         S = [s for s in self.st if s[0] == stn][0]
-        return self.bar_xz(A, B, 0.3, *self.planes(S[1], S[2])['coupler'])
+        return self.bar_xz(A, B, self.P['coupler_w'], *self.planes(S[1], S[2])['coupler'])
 
     # ---------- build all parts closed (model space, inches) ----------
     def build(self):
@@ -766,6 +786,14 @@ class Model(object):
         s1 = (s0[0] - 14 * math.sin(aL), 0.0, 14 * math.cos(aL))
         strut = self.cyl(0.6, s0, s1)
         fixed = K.cut(K.cut(skin, lower), self.cyl(0.68, s0, s1))
+        # vents: slots through the upper half at the suction peak (Cp about -0.4, just aft of the axle) so the
+        # inside runs at low pressure and the air load holds the shells CLOSED; 2 slots each side
+        if p['vent_area'] > 0:
+            sl, sh = 2.0, p['vent_area'] / 4 / 2.0            # slot length (fore-aft) and height
+            for sx in (1, -1):
+                for zc in (zs + 2.0, zs + 2.75):
+                    xs = (0.5, 30) if sx > 0 else (-30, -0.5)
+                    fixed = K.cut(fixed, self.box(xs[0], xs[1], -3.0, -3.0 + sl, zc - sh / 2, zc + sh / 2))
         if K.volume(fixed) > v_skin - 0.5 * v_sh:
             raise RuntimeError('clamshell cut failed: lower half not removed from the shell')
 
@@ -796,6 +824,8 @@ class Model(object):
         L = p['link_L']
         Tx, Tz = self.T
         Ix, Iz = self.I
+        pr = p['pin_d'] / 2                       # pivot pin (shoulder screw) radius
+        lw = p['link_w']
         lay_band = K.cut(inner, self.loft(t + 0.4, inner_st))          # 0.4 in deep frame round the shell inside
         parts = {}
         holes = []
@@ -804,7 +834,7 @@ class Model(object):
             pl = self.planes(face, d)
             ym = (face + pl['rib'][0]) / 2
             hw = self.sec.hit(ym, 0.0, Tz, 1.0, 0.0, offset=t)[0]
-            if Tx + 0.35 > hw:
+            if Tx + p['link_w'] / 2 + 0.05 > hw:
                 raise RuntimeError('station %s: outer pivot %.2f in is outside the shell (half-width %.2f in)' % (name, Tx, hw))
             for (px, pz) in (self.link_end0(Tx, Tz), self.link_end0(Ix, Iz)):
                 zbot = self.sec.bottom_z(ym, px, offset=t)
@@ -814,14 +844,14 @@ class Model(object):
             bx = min(Tx + 0.4, hw - 0.15)
             plate = self.extrude_xz([(-bx, Iz - 0.4), (bx, Iz - 0.4), (bx, zs + 0.6), (-bx, zs + 0.6)], *pl['bracket'])
             plate = K.common(plate, inner)
-            pins = [self.cyl(0.13, (sx * px, pl['bracket'][0], pz), (sx * px, pl['links'][1] + 0.05, pz))
+            pins = [self.cyl(pr, (sx * px, pl['bracket'][0], pz), (sx * px, pl['links'][1] + 0.05, pz))
                     for sx in (1, -1) for (px, pz) in ((Tx, Tz), (Ix, Iz))]
             bracket = self.U(plate, *pins)
             # links (hang straight down when closed)
             links = {}
             for nm, sx, (px, pz) in (('LinkTR', 1, (Tx, Tz)), ('LinkIR', 1, (Ix, Iz)),
                                      ('LinkTL', -1, (Tx, Tz)), ('LinkIL', -1, (Ix, Iz))):
-                links[nm] = self.bar_xz((sx * px, pz), self.link_end0(px, pz, sx), 0.4, *pl['links'])
+                links[nm] = self.bar_xz((sx * px, pz), self.link_end0(px, pz, sx), lw, *pl['links'])
             # shell ribs: frame round the inside of the shell + bars up to the link ends + pins
             for sx, lst in ((1, ribsR), (-1, ribsL)):
                 side = self.box(0.05, 30, ylo, yhi, -40, zs - 0.05) if sx > 0 else self.box(-30, -0.05, ylo, yhi, -40, zs - 0.05)
@@ -829,8 +859,8 @@ class Model(object):
                 bars = []
                 for (qx, qz) in (self.link_end0(Tx, Tz), self.link_end0(Ix, Iz)):
                     zbot = self.sec.bottom_z(ym, qx, offset=t)
-                    bars.append(self.bar_xz((sx * qx, qz), (sx * qx, zbot - 0.05), 0.4, *pl['rib']))
-                    bars.append(self.cyl(0.13, (sx * qx, min(pl['links'][0], pl['rib'][0]) - 0.03, qz),
+                    bars.append(self.bar_xz((sx * qx, qz), (sx * qx, zbot + lw / 2 + 0.15), lw, *pl['rib']))   # stays inside the skin
+                    bars.append(self.cyl(pr, (sx * qx, min(pl['links'][0], pl['rib'][0]) - 0.03, qz),
                                          (sx * qx, max(pl['links'][1], pl['rib'][1]) + 0.03, qz)))
                 lst.append(self.U(frame, *bars))
             if name == 'F' or (name == 'R' and p['rear_drive'] >= 0.5):
@@ -838,9 +868,9 @@ class Model(object):
                 # rocker arms on the outer links at this station
                 for nm, sx in (('LinkTR', 1), ('LinkTL', -1)):
                     a0 = self.rocker_tip(0.0, sx)                      # closed (locked) position
-                    arm = self.bar_xz((sx * Tx, Tz), a0, 0.35, *pl['arm'])
-                    pin = self.cyl(0.13, (sx * Tx, pl['links'][0], Tz), (sx * Tx, pl['arm'][1], Tz))
-                    apin = self.cyl(0.11, (a0[0], pl['arm'][0], a0[1]), (a0[0], pl['coupler'][1] + 0.03, a0[1]))
+                    arm = self.bar_xz((sx * Tx, Tz), a0, lw, *pl['arm'])
+                    pin = self.cyl(pr, (sx * Tx, pl['links'][0], Tz), (sx * Tx, pl['arm'][1], Tz))
+                    apin = self.cyl(pr, (a0[0], pl['arm'][0], a0[1]), (a0[0], pl['coupler'][1] + 0.03, a0[1]))
                     links[nm] = self.U(links[nm], arm, pin, apin)
                 Cx, Cz = self.C
                 rp = p['pinion_r']
@@ -848,14 +878,18 @@ class Model(object):
                 for nm, sx in (('CrankR' + sfx, 1), ('CrankL' + sfx, -1)):
                     cc = (sx * Cx, Cz)
                     P0 = self.crank_pin(0.0, sx)
-                    crank = self.U(self.bar_xz(cc, P0, 0.4, *pl['crank']),
-                                   self.cyl(0.11, (P0[0], pl['coupler'][0] - 0.03, P0[1]), (P0[0], pl['crank'][1], P0[1])),
-                                   self.cyl(0.2, (cc[0], pl['crank'][0], cc[1]), (cc[0], pl['support'][1], cc[1])),
-                                   self.cyl(rp, (cc[0], pl['gear'][0], cc[1]), (cc[0], pl['gear'][1], cc[1])))
+                    # G-10 crank plate on a face-mount collar, 1/2 in shaft carried in two bushings (bearing plate and
+                    # support plate), pinion (OD) cross-pinned to the shaft between them
+                    crank = self.U(self.bar_xz(cc, P0, lw, *pl['crank']),
+                                   self.cyl(pr, (P0[0], pl['coupler'][0] - 0.03, P0[1]), (P0[0], pl['crank'][1], P0[1])),
+                                   self.cyl(p['shaft_d'] / 2, (cc[0], pl['crank'][0], cc[1]), (cc[0], pl['support'][1], cc[1])),
+                                   self.cyl(p['pinion_hub_d'] / 2, (cc[0], pl['hub'][0], cc[1]), (cc[0], pl['hub'][1], cc[1])),
+                                   self.cyl(p['pinion_od'] / 2, (cc[0], pl['gear'][0], cc[1]), (cc[0], pl['gear'][1], cc[1])))
                     parts[nm] = crank
-                # rack: toothed slide between the pinions (pitch lines at x = +/-(crank_x - pinion_r)).
-                # Long enough to stay in mesh over its whole travel: the pitch point (z = Cz) stays on it.
-                hx = Cx - rp
+                # rack pack: two 1/2 x 1/2 in racks back to back on a G-10 spacer, between the pinions (pitch lines
+                # at x = +/-(Cx - rp)); drawn out to the tooth tips. The pinions locate it sideways; a retainer
+                # strip (hub plane) and the support plate locate it fore and aft. Long enough to stay in mesh.
+                hx = p['rack_spacer'] / 2 + p['rack_ht']
                 travel = rp * math.radians(self.D)
                 eng = 0.4                                   # tooth engagement kept past the pitch point at each end
                 ydm = sum(pl['gear']) / 2
@@ -863,15 +897,18 @@ class Model(object):
                     r_lo, r_hi = Cz - eng, Cz + travel + eng
                 else:
                     r_lo, r_hi = Cz - travel - eng, Cz + eng
-                rack = K.cut(self.box(-hx, hx, pl['gear'][0], pl['gear'][1], r_lo, r_hi),
-                             self.cyl(0.14, (0, ydm, r_lo - 1), (0, ydm, r_hi + 1)))
+                rack = self.box(-hx, hx, pl['gear'][0], pl['gear'][1], r_lo, r_hi)
                 # swept extent of the rack over the travel
                 sw_lo = r_lo - (travel if self.sdir > 0 else 0.0)
                 sw_hi = r_hi + (travel if self.sdir < 0 else 0.0)
                 # fixed: support plate in front (with a tongue down to the lower guide mount), standoffs back to
                 # the bracket placed outboard of the rack and above the cranks, guide rod, crank stops
-                sup_x = Cx + rp + 0.3
+                sup_x = Cx + p['pinion_od'] / 2 + 0.3
                 top_sup = max(Cz + 1.85, sw_hi + 0.45)
+                # bearing plate: second bushing for each crank shaft, right next to the crank (keeps the crank's
+                # overhang short), between the crank and the pinion hubs
+                bearing = K.common(self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, Cz + 1.2), (-sup_x, Cz + 1.2)],
+                                                   *pl['bearing']), inner)
                 support = K.common(self.U(
                     self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, top_sup), (-sup_x, top_sup)], *pl['support']),
                     self.extrude_xz([(-0.35, sw_lo - 0.5), (0.35, sw_lo - 0.5), (0.35, Cz - 1.2), (-0.35, Cz - 1.2)], *pl['support'])),
@@ -879,16 +916,20 @@ class Model(object):
                 standoffs = [self.box(min(sx * 1.0, sx * 1.4),
                                       max(sx * 1.0, sx * 1.4), pl['bracket'][0], pl['support'][1], Cz + 1.5, Cz + 1.8)
                              for sx in (1, -1)]
-                guide = self.cyl(0.12, (0, ydm, sw_lo - 0.2), (0, ydm, sw_hi + 0.2))
-                gblocks = [self.box(-0.2, 0.2, pl['gear'][0], pl['support'][1], zz - 0.15, zz + 0.15)
-                           for zz in (sw_lo - 0.3, sw_hi + 0.3)]
+                hub_clear = Cx - p['pinion_hub_d'] / 2 - 0.06
+                guide = self.box(-min(0.5, hub_clear), min(0.5, hub_clear), pl['hub'][0], pl['hub'][1] - 0.02,
+                                 sw_lo - 0.1, sw_hi + 0.1)                          # rack retainer strip
+                gblocks = [self.box(-0.3, 0.3, pl['hub'][0], pl['support'][1], zz - 0.15, zz + 0.15)
+                           for zz in (sw_lo - 0.35, sw_hi + 0.35)]                   # its end blocks
                 stops = []
                 for sx in (1, -1):
-                    for dd, off in ((0.0, -12.0), (self.D, 12.0)):
+                    rs = max(0.85 * self.crank_r, p['pinion_od'] / 2 + 0.2)      # stop screw radius from the shaft
+                    off0 = math.degrees(math.asin(min(0.99, (lw / 2 + 0.125 + 0.01) / rs)))   # touching the crank's side
+                    for dd, off in ((0.0, -off0), (self.D, off0)):
                         ps = self.crank_angle(dd) + self.sdir * math.radians(off)
-                        sp = (sx * (Cx + 0.75 * self.crank_r * math.cos(ps)), Cz + 0.75 * self.crank_r * math.sin(ps))
-                        stops.append(self.cyl(0.09, (sp[0], pl['crank'][0], sp[1]), (sp[0], pl['support'][1], sp[1])))
-                bracket = self.U(bracket, support, guide, *(standoffs + gblocks + stops))
+                        sp = (sx * (Cx + rs * math.cos(ps)), Cz + rs * math.sin(ps))
+                        stops.append(self.cyl(0.125, (sp[0], pl['crank'][0], sp[1]), (sp[0], pl['support'][1], sp[1])))
+                bracket = self.U(bracket, support, bearing, guide, *(standoffs + gblocks + stops))
                 parts['Rack' + sfx] = rack
                 ytop = self.sec.hit(ydm, 0.0, r_hi, 0.0, 1.0)[1]
                 # cable: push-pull inner wire from the rack top, up through its casing, through the bulkhead and

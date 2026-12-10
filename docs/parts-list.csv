@@ -1,0 +1,18 @@
+Part,Qty (2 pants),McMaster no.,Each (USD),Line total (USD),Used for,Notes
+"Pinion: steel spur gear, 20 pitch, 20 deg, 24 teeth, 1.2 in pitch dia, 1/2 in bore",8,5172T57,56.80,454.40,"Drive: one per crank (2 per drive, 2 drives per pant)","Cross-pin hub to shaft with a 1/8 in spring pin. Print PLA/PETG copies for the first prototype."
+"Gear rack: steel, 20 pitch, 20 deg, 1/2 x 1/2 in, 2 ft",2,5174T1,30.31,60.62,"Drive: cut 16 pieces about 3.0 in long; pairs bolted back to back on a 1/4 in G-10 spacer","1018 steel: paint or coat against rust."
+"Rotary shaft: 1/2 in carbon steel, 12 in",2,1346K17,12.89,25.78,"Crank shafts: 8 pieces about 2.25 in","Rockwell C25."
+"Flanged sleeve bearing: oil-embedded bronze, 1/2 ID x 5/8 OD x 1/2 L",16,6338K572,1.88,30.08,"Crank shafts: one in the bearing plate, one in the support plate","Also sold on Amazon as Oilite flanged bushings."
+"Flanged sleeve bearing: oil-embedded bronze, 5/16 ID x 7/16 OD x 3/8 L",72,6338K453,1.66,119.52,"Every moving hole: links, rocker arms, couplers","Pressed into 1/4 in plates; 1/8 in sticks out, which is why the layer gap is 1/8 in."
+"Shoulder screw: alloy steel, 5/16 in shoulder x 5/8 in, 1/4-20",56,91259A580,3.88,217.28,"Link, link-end, rocker-tip and crank pins","140 ksi. Nylon-insert nut on the fixed side."
+"Shoulder screw: alloy steel, 5/16 in shoulder x 7/8 in, 1/4-20",8,91259A582,8.21,65.68,"Outer-link pivots at the driven stations (link + rocker arm)","Plus a spacer tube and a second screw to lock the rocker arm to the link."
+"Garolite G-10/FR4 sheet, 1/4 in, 12 x 12 in",6,85345K214,57.66,345.96,"Links, rocker arms, cranks, couplers, brackets, bearing and support plates, rack spacers, ribs","Count is an estimate until the plates are nested. A flat glass layup can replace it."
+"Push-pull control cable: 1/4-28 ends, 3 in stroke, 130 lb push / 170 lb pull, 4 ft, clamp mount",4,2691K21,143.77,575.08,"One per drive (front and rear of each pant)","Length depends on routing; 3 ft (3125K67) and 6 ft (2691K22) exist. Rack travel is 2.19 in."
+"Clevis rod end, 1/4-28, with clevis and cotter pin",4,6071K12,7.49,29.96,"Cable core to the rack pack",
+"Routing clamp for 1/4-28 clamp-mount cable",8,3125K12,6.53,52.24,"Cable casings at the bulkhead and on the gear leg",
+"Ball spring plunger, 1/4-20, stainless, 3-7 lbf",8,3408A97,5.14,41.12,"Detent holding each crank on its stop","Drill a shallow dimple in the crank at closed and at open."
+"Face-mount clamping shaft collar, 1/2 in bore",8,,,,"Crank plate to shaft","Part number not chosen yet."
+"Set screw 1/4-20 x 1 in + jam nut",16,,,,"Adjustable crank stops (closed and open)","Generic hardware."
+"Spring pin, 1/8 in",8,,,,"Pinion hub to shaft","Generic hardware."
+"Keel seal: soft EPDM D- or bulb strip",2,,,,"Keel joint, about 30 in per pant; takes the lock preload","Sized to the 0.06 in keel gap. Also seal the split line forward of the axle."
+Total (priced lines),,,,2017.72,"Prices as listed on mcmaster.com on 2026-12-10",
