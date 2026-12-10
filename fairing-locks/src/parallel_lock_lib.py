@@ -805,23 +805,35 @@ class Model(object):
                                    self.cyl(0.2, (cc[0], pl['crank'][0], cc[1]), (cc[0], pl['support'][1], cc[1])),
                                    self.cyl(rp, (cc[0], pl['gear'][0], cc[1]), (cc[0], pl['gear'][1], cc[1])))
                     parts[nm] = crank
-                # rack: plate between the pinions (pitch lines at x = +/-(crank_x - pinion_r)), sliding on a guide rod
+                # rack: toothed slide between the pinions (pitch lines at x = +/-(crank_x - pinion_r)).
+                # Long enough to stay in mesh over its whole travel: the pitch point (z = Cz) stays on it.
                 hx = Cx - rp
                 travel = rp * math.radians(self.D)
+                eng = 0.4                                   # tooth engagement kept past the pitch point at each end
                 ydm = sum(pl['gear']) / 2
-                rack = K.cut(self.box(-hx, hx, pl['gear'][0], pl['gear'][1], Cz - 0.7, Cz + 0.7),
-                             self.cyl(0.14, (0, ydm, Cz - 2), (0, ydm, Cz + 2)))
-                # fixed: support plate in front, standoffs back to the bracket, guide rod, crank stops
+                if self.sdir > 0:                           # rack moves down as the shells open
+                    r_lo, r_hi = Cz - eng, Cz + travel + eng
+                else:
+                    r_lo, r_hi = Cz - travel - eng, Cz + eng
+                rack = K.cut(self.box(-hx, hx, pl['gear'][0], pl['gear'][1], r_lo, r_hi),
+                             self.cyl(0.14, (0, ydm, r_lo - 1), (0, ydm, r_hi + 1)))
+                # swept extent of the rack over the travel
+                sw_lo = r_lo - (travel if self.sdir > 0 else 0.0)
+                sw_hi = r_hi + (travel if self.sdir < 0 else 0.0)
+                # fixed: support plate in front (with a tongue down to the lower guide mount), standoffs back to
+                # the bracket placed outboard of the rack and above the cranks, guide rod, crank stops
                 sup_x = Cx + rp + 0.3
-                support = K.common(self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, Cz + 1.35), (-sup_x, Cz + 1.35)],
-                                                   *pl['support']), inner)
-                lo_rack = Cz - 0.7 - (travel if self.sdir > 0 else 0.0)
-                hi_rack = Cz + 0.7 + (travel if self.sdir < 0 else 0.0)
-                standoffs = [self.box(sx * 0.45 - 0.2, sx * 0.45 + 0.2, pl['bracket'][0], pl['support'][1], Cz + 1.05, Cz + 1.35)
+                top_sup = max(Cz + 1.85, sw_hi + 0.45)
+                support = K.common(self.U(
+                    self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, top_sup), (-sup_x, top_sup)], *pl['support']),
+                    self.extrude_xz([(-0.35, sw_lo - 0.5), (0.35, sw_lo - 0.5), (0.35, Cz - 1.2), (-0.35, Cz - 1.2)], *pl['support'])),
+                    inner)
+                standoffs = [self.box(min(sx * 1.0, sx * 1.4),
+                                      max(sx * 1.0, sx * 1.4), pl['bracket'][0], pl['support'][1], Cz + 1.5, Cz + 1.8)
                              for sx in (1, -1)]
-                guide = self.cyl(0.12, (0, ydm, lo_rack - 0.2), (0, ydm, hi_rack + 0.2))
+                guide = self.cyl(0.12, (0, ydm, sw_lo - 0.2), (0, ydm, sw_hi + 0.2))
                 gblocks = [self.box(-0.2, 0.2, pl['gear'][0], pl['support'][1], zz - 0.15, zz + 0.15)
-                           for zz in (lo_rack - 0.25, hi_rack + 0.25)]
+                           for zz in (sw_lo - 0.3, sw_hi + 0.3)]
                 stops = []
                 for sx in (1, -1):
                     for dd, off in ((0.0, -12.0), (self.D, 12.0)):
@@ -830,10 +842,13 @@ class Model(object):
                         stops.append(self.cyl(0.09, (sp[0], pl['crank'][0], sp[1]), (sp[0], pl['support'][1], sp[1])))
                 bracket = self.U(bracket, support, guide, *(standoffs + gblocks + stops))
                 parts['Rack'] = rack
-                ytop = self.sec.hit(ydm, 0.0, Cz + 0.7, 0.0, 1.0)[1]
-                wire = self.cyl(0.05, (0.0, ydm, Cz + 0.7), (0.0, ydm, ytop - 0.7))
-                casing = self.U(self.cyl(0.16, (0.0, ydm, Cz + 1.45 + travel * (self.sdir < 0)), (0.0, ydm, ytop - 0.6)),
+                ytop = self.sec.hit(ydm, 0.0, r_hi, 0.0, 1.0)[1]
+                # cable: push-pull inner wire from the rack top, up through its casing and aft to the cockpit
+                wire = self.cyl(0.05, (0.0, ydm, r_hi), (0.0, ydm, ytop - 0.7))
+                casing = self.U(self.cyl(0.16, (0.0, ydm, sw_hi + 0.5), (0.0, ydm, ytop - 0.6)),
                                 self.cyl(0.16, (0.0, ydm, ytop - 0.6), (0.0, ydm - 6.0, ytop + 2.5)))
+                if sw_hi + 0.5 > ytop - 1.0:
+                    raise RuntimeError('no room above the rack for the cable casing; shorten the travel (pinion_r)')
                 parts.update(CableWire=wire, CableCasing=casing)
             parts['Bracket_' + name] = bracket
             for nm, s in links.items():
@@ -841,7 +856,8 @@ class Model(object):
 
         if 'CableCasing' in parts:
             ydm = sum(self.planes(self.y17f, 1.0)['gear']) / 2
-            ytop = self.sec.hit(ydm, 0.0, self.C[1] + 0.7, 0.0, 1.0)[1]
+            trv = self.P['pinion_r'] * math.radians(self.D)
+            ytop = self.sec.hit(ydm, 0.0, self.C[1] + (trv + 0.4 if self.sdir > 0 else 0.4), 0.0, 1.0)[1]
             bh17 = K.cut(bh17, self.cyl(0.3, (0.0, ydm, ytop - 0.6), (0.0, ydm - 6.0, ytop + 2.5)))   # cable hole
         parts.update(FixedShell=fixed, ShellRight=self.U(shR, *ribsR), ShellLeft=self.U(shL, *ribsL), Seal73=seal73,
                      Bulkhead17=bh17, Bulkhead18=bh18, Wheel15=wheel, Axle16=axle, Strut13=strut, BracketA=bracketA)
