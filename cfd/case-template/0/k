@@ -1,0 +1,7 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object k; }
+dimensions [0 2 -2 0 0 0 0]; internalField uniform KINF;
+boundaryField {
+  inlet { type fixedValue; value uniform KINF; } far { type slip; }
+  outlet { type inletOutlet; inletValue uniform KINF; value uniform KINF; }
+  sym { type symmetryPlane; } fairing { type kqRWallFunction; value uniform KINF; }
+}

@@ -1,0 +1,7 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object omega; }
+dimensions [0 0 -1 0 0 0 0]; internalField uniform WINF;
+boundaryField {
+  inlet { type fixedValue; value uniform WINF; } far { type slip; }
+  outlet { type inletOutlet; inletValue uniform WINF; value uniform WINF; }
+  sym { type symmetryPlane; } fairing { type omegaWallFunction; value uniform WINF; }
+}
