@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
 # YOUR wheel fairing (rebuilt from the mold sections in WheelPants) with its WHOLE LOWER HALF as a
 # two-piece clamshell on PARALLEL LINKS. Each half hangs on two parallel links at the front bulkhead,
-# the rear bulkhead and a tail station; swinging the links moves the shell straight out (and a hair
-# down), then up, without tilting. Only streamwise seams (top/bottom split line and keel), plain
-# split-line joint, everything inside. Drive with OVER-CENTRE LOCKS at both ends: a cable-driven rack
-# turns two counter-rotating pinions; each pinion carries a crank that drives a rocker arm on the
-# front outer link through a coupler. The crank's two dead centres fall exactly at closed and at open,
-# and it runs 3 deg past each onto a stop, so air loads (closed) and shell weight (open) push it
-# harder into its stop instead of moving it. The rear and tail links follow through the stiff shell.
-# PARAMETRIC FreeCAD model. The slider is the DRIVE CRANK angle (0 = locked closed, about 203 = locked open).
+# the rear bulkhead and a tail station; swinging the links moves the shell out (and a little down),
+# then up, without tilting. Only streamwise seams (top/bottom split line and keel), plain split-line
+# joint, everything inside. Drive with OVER-CENTRE LOCKS at both ends, at BOTH bulkheads: at each, a
+# push-pull cable moves a rack between two counter-rotating pinions; each pinion carries a crank that
+# drives a rocker arm on the outer link through a coupler. Each crank's dead centres sit just past
+# closed and just past open, and it runs 10 deg beyond each onto a stop: locked, the shells sit
+# exactly closed (or open), and unlocking means dragging them back through dead centre against the
+# keel strip. Air loads (closed) and shell weight (open) push the cranks onto their stops.
+# PARAMETRIC FreeCAD model. The slider is the DRIVE CRANK angle (0 = locked closed, about 221 = locked open).
+# PART NAMES FOLLOW THE AIRCRAFT (front = nose, right = pilot's right). As modelled this is the RIGHT
+# main-gear pant: the gear leg comes in from its left (inboard) side. Parts ending _Aft are the rear drive.
 #
 # RUN IT
 #   Macro > Macros... > Execute this file (or open it in FreeCAD and press the green Run arrow).
@@ -26,8 +29,11 @@
 #   Panel on the right: slider, Play/Stop. Or change door_open_deg in Params.
 #
 # ORIENTATION
-#   Nose toward -Y, so FreeCAD's Front view (key 1) looks at the nose, like the patent's Fig. 2;
-#   Right view (key 3) shows the side with the nose on the left, like Fig. 1. Z is up.
+#   Nose toward -Y, so FreeCAD's Front view (key 1) looks at the nose. Z is up. Because the nose
+#   points at -Y, the aircraft's RIGHT is FreeCAD's -X: FreeCAD's Left view (key 6) shows the
+#   aircraft's right side (ShellRight, the outboard side), and its Right view (key 3) shows the
+#   aircraft's left side (ShellLeft and the gear leg). The model is turned, not mirrored, so the
+#   names are true.
 #
 # SAVING
 #   You can save the document. The part definitions live in parallel_lock_lib.py, which this
@@ -36,8 +42,8 @@
 # ASSUMPTIONS (change them in Params): 5.00-5 tire (14 in). The fairing is scaled and the axle placed
 # to give 0.75 in over the tire and 0.25 in under it (fit_to_tire, tire_top_clear, tire_bottom_clear);
 # axle at the widest section (axle_station_mm); 2.8 mm walls; gear leg leaning 37 deg inboard.
-# Links 3.25 in long, closed leaning 12 deg inboard. The rubber keel strip is modelled but allowed
-# to touch in the clash checks (it flexes). Gears are shown as plain pitch discs (no teeth).
+# Links 3.25 in long, closed leaning 18 deg inboard. Shells sit 0.04 in apart at the keel (the
+# rubber keel strip fills it and takes the lock preload) and 0.012 in below the split line. Gears are shown as plain pitch discs (no teeth).
 # Not tested inside FreeCAD by its author (FreeCAD wasn't available); errors go to the Report view.
 
 import os, sys, importlib, math

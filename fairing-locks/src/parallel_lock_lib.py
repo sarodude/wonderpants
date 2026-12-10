@@ -4,17 +4,24 @@ clamshell on PARALLEL LINKS: each half hangs on two parallel links at the front 
 bulkhead and a tail station. Swinging the links moves each shell straight OUT first, then UP, with
 no tilt. Only streamwise seams (the top/bottom split line and the keel); a plain split-line joint.
 Drive with OVER-CENTRE LOCKS at both ends: a cable-driven rack turns two pinions (counter-rotating),
-each on a crank; each crank drives a rocker arm on the front outer link through a coupler. Crank,
-coupler and rocker form a crank-rocker whose two dead centres are exactly "closed" and "open";
-the crank runs a few degrees past each dead centre onto a stop, so air loads (closed) and shell
-weight (open) push the mechanism harder into its stop instead of moving it. The rear and tail
-links follow through the stiff shell.
+each on a crank; each crank drives a rocker arm on an outer link through a coupler. Crank,
+coupler and rocker form a crank-rocker. Its two dead centres sit just PAST closed and just past
+open, and the crank runs overcentre_deg (10) beyond each onto a stop: locked, the shells sit
+exactly closed (or open); to unlock, the crank must drag them back through the dead centre, a
+fraction of a degree further than locked, against the keel strip. Air loads (closed) and shell
+weight (open) push the crank onto its stop instead of moving it. There is one drive at the front
+bulkhead and an identical one at the rear bulkhead (rear_drive = 1), each with its own rack and
+push-pull cable; the tail links follow through the shell.
 
 This module is written to the FreeCAD user-macro folder by Fairing_parallel_clamshell_locks.FCMacro.
 FreeCAD needs it there to rebuild the model when a saved file is reopened.
 
-Model space: inches; origin = axle centre; +x = right shell side; +y = forward (nose); +z = up.
-FreeCAD (world) space: millimetres; nose toward -Y, so FreeCAD's Front view looks at the nose.
+Part names follow the AIRCRAFT: front = nose, right = the pilot's right, looking forward. As modelled
+this is a RIGHT main-gear pant (the gear leg comes in from the left = inboard side).
+Model space: inches; origin = axle centre; +x = aircraft right; +y = forward (nose); +z = up.
+FreeCAD (world) space: millimetres; the model is turned 180 deg about Z, so the nose points to -Y
+(FreeCAD's Front view looks at the nose) and aircraft right is FreeCAD -X. A turn, not a mirror,
+so left and right stay left and right.
 The same geometry code runs on two kernels: FreeCAD's Part module (FCK) and CadQuery (CQK,
 used only for testing outside FreeCAD).
 """
@@ -26,21 +33,24 @@ IN = 25.4
 # Parameters: (key, default, unit, group, description).  Lengths in inches.
 # --------------------------------------------------------------------------------------------
 PARAMS = [
-    ('door_open_deg', 0.0, '(degrees)', 'Motion', 'DRIVE CRANK rotation from closed-and-locked (0) to open-and-locked (about 204). The slider sets this.'),
-    ('beta_max', 203.3, '(degrees)', 'Motion', 'Slider / animation limit (full crank travel; the model clamps to it).'),
+    ('door_open_deg', 0.0, '(degrees)', 'Motion', 'DRIVE CRANK rotation from closed-and-locked (0) to open-and-locked (about 221). The slider sets this.'),
+    ('beta_max', 220.8, '(degrees)', 'Motion', 'Slider / animation limit (full crank travel; the model clamps to it).'),
 
     ('link_L', 3.25, '(inches)', 'Clamshell', 'Link length = how far each shell moves out AND up at 90 deg'),
-    ('link_preset_deg', 12.0, '(degrees)', 'Clamshell', 'Closed links lean this far inboard, so the shells first move out and slightly DOWN, clearing the split line before they rise'),
+    ('link_preset_deg', 18.0, '(degrees)', 'Clamshell', 'Closed links lean this far inboard, so the shells first move out and slightly DOWN, clearing the split line before they rise'),
     ('pivT_x', 3.1, '(inches)', 'Clamshell', 'Outer link pivot: distance out from the centreline'),
     ('pivT_dz', -0.55, '(inches)', 'Clamshell', 'Outer link pivot: height relative to the split line'),
     ('pivI_dx', -1.2, '(inches)', 'Clamshell', 'Inner link pivot, relative to the outer one (sideways). Keep the pair from lining up with the links'),
     ('pivI_dz', -0.8, '(inches)', 'Clamshell', 'Inner link pivot, relative to the outer one (height)'),
-    ('rocker_arm', 1.3, '(inches)', 'Drive & locks', 'Rocker arm on each front outer link'),
+    ('rocker_arm', 1.3, '(inches)', 'Drive & locks', 'Rocker arm on each driven outer link'),
     ('rocker_arm_deg', 258.0, '(degrees)', 'Drive & locks', 'Rocker arm direction when closed, measured from straight up toward outboard'),
     ('crank_x', 1.5, '(inches)', 'Drive & locks', 'Crank shaft: distance out from the centreline (crank radius and coupler length are worked out so its dead centres fall exactly at closed and open)'),
     ('crank_dz', -0.45, '(inches)', 'Drive & locks', 'Crank shaft height relative to the split line'),
     ('pinion_r', 0.6, '(inches)', 'Drive & locks', 'Pinion pitch radius (rack travel = pinion_r x crank turn)'),
-    ('overcentre_deg', 3.0, '(degrees)', 'Drive & locks', 'How far each crank runs past its dead centre onto the stop, at both ends'),
+    ('overcentre_deg', 10.0, '(degrees)', 'Drive & locks', 'How far each crank runs past its dead centre onto its stop, at both ends. The dead centres are set just PAST closed and open, so the locked positions are exactly closed and open and unlocking means squeezing back through a small preload'),
+    ('rear_drive', 1.0, '(1 or 0)', 'Drive & locks', '1 = a second, mirrored drive and lock at the rear bulkhead (own rack and cable); 0 = front drive only, rear links passive'),
+    ('keel_gap', 0.04, '(inches)', 'Clamshell', 'Gap between the two shells at the keel (the rubber keel strip bridges it; it takes the lock preload)'),
+    ('split_gap', 0.012, '(inches)', 'Clamshell', 'Gap between the shells and the upper half at the split line'),
     ('tail_station_y', -11.5, '(inches)', 'Clamshell', 'Third (tail) link station, aft face of its bulkhead (negative = aft of axle); must have room for the links'),
     ('tail_links', 1.0, '(1 or 0)', 'Clamshell', '1 = third link station in the tail (recommended), 0 = front and rear only'),
 
@@ -75,11 +85,13 @@ GEOM_KEYS = [k for k, *_ in PARAMS if k not in MOTION_KEYS]
 STATIONS = ('F', 'R', 'T')          # front bulkhead, rear bulkhead, tail
 PART_NAMES = (['FixedShell', 'ShellRight', 'ShellLeft', 'Seal73', 'Bulkhead17', 'Bulkhead18', 'BulkheadTail',
                'Wheel15', 'Axle16', 'Strut13', 'BracketA', 'Rack', 'CableWire', 'CableCasing',
-               'CrankR', 'CrankL', 'CouplerR', 'CouplerL'] +
+               'CrankR', 'CrankL', 'CouplerR', 'CouplerL',
+               'Rack_Aft', 'CableWire_Aft', 'CableCasing_Aft', 'CrankR_Aft', 'CrankL_Aft', 'CouplerR_Aft', 'CouplerL_Aft'] +
               ['Bracket_' + s for s in STATIONS] +
               [k + '_' + s for s in STATIONS for k in ('LinkTR', 'LinkIR', 'LinkTL', 'LinkIL')])
 GROUPS = dict(ShellRight='R', ShellLeft='L', Seal73='L', Rack='Y', CableWire='Y', CrankR='CR', CrankL='CL',
-              CouplerR='K', CouplerL='K')
+              CouplerR='K', CouplerL='K', Rack_Aft='Y', CableWire_Aft='Y', CrankR_Aft='CR', CrankL_Aft='CL',
+              CouplerR_Aft='K', CouplerL_Aft='K')
 for _s in STATIONS:
     GROUPS.update({'LinkTR_' + _s: 'TR', 'LinkIR_' + _s: 'IR', 'LinkTL_' + _s: 'TL', 'LinkIL_' + _s: 'IL'})
 
@@ -93,7 +105,8 @@ COLORS = dict(FixedShell=(0.86, 0.87, 0.89), ShellRight=(0.95, 0.55, 0.15), Shel
 
 
 def color_of(name):
-    return COLORS.get(name, COLORS.get(name.split('_')[0], (0.7, 0.7, 0.7)))
+    n = name.replace('_Aft', '')
+    return COLORS.get(n, COLORS.get(n.split('_')[0], (0.7, 0.7, 0.7)))
 
 
 # parts meant to touch / pass through each other (pins in bores, rods in guides, cable in casing...)
@@ -103,6 +116,12 @@ _EXPECTED = [('Strut13', 'Axle16'), ('Axle16', 'Wheel15'), ('BracketA', 'Axle16'
              ('CouplerR', 'LinkTR_F'), ('CouplerL', 'LinkTL_F'), ('CouplerR', 'CrankR'), ('CouplerL', 'CrankL'),
              ('Rack', 'CrankR'), ('Rack', 'CrankL'), ('Rack', 'Bracket_F'), ('CrankR', 'Bracket_F'),
              ('CrankL', 'Bracket_F'), ('CableWire', 'Rack'), ('CableWire', 'CableCasing'),
+             ('CouplerR_Aft', 'LinkTR_R'), ('CouplerL_Aft', 'LinkTL_R'), ('CouplerR_Aft', 'CrankR_Aft'),
+             ('CouplerL_Aft', 'CrankL_Aft'), ('Rack_Aft', 'CrankR_Aft'), ('Rack_Aft', 'CrankL_Aft'),
+             ('Rack_Aft', 'Bracket_R'), ('CrankR_Aft', 'Bracket_R'), ('CrankL_Aft', 'Bracket_R'),
+             ('CableWire_Aft', 'Rack_Aft'), ('CableWire_Aft', 'CableCasing_Aft'), ('CableCasing_Aft', 'FixedShell'),
+             ('CableCasing_Aft', 'Bracket_R'), ('CableWire_Aft', 'Bracket_R'), ('CableCasing_Aft', 'Bulkhead18'),
+             ('CableCasing', 'Bulkhead17'), ('CableCasing', 'CableCasing_Aft'),
              ('CableCasing', 'FixedShell'), ('CableCasing', 'Bracket_F'), ('CableWire', 'Bracket_F'),
              ('Seal73', 'ShellLeft')]
 for _s in STATIONS:
@@ -311,7 +330,9 @@ class FCK(object):
         return c
 
     def to_world(self, s):
-        c = s.mirror(self.V((0, 0, 0)), self.V((0, 1, 0)))   # nose to -Y
+        # turn the model 180 deg about Z (nose to -Y) without changing handedness: two mirrors = one rotation,
+        # and mirrors are baked into the geometry (a plain rotate would only set a placement FreeCAD overrides)
+        c = s.mirror(self.V((0, 0, 0)), self.V((0, 1, 0))).mirror(self.V((0, 0, 0)), self.V((1, 0, 0)))
         try:
             c.scale(IN)                                      # inches -> mm (in place)
         except AttributeError:
@@ -409,7 +430,7 @@ class CQK(object):
         return s.translate(self.V(v))
 
     def to_world(self, s):
-        return s.mirror('XZ').scale(IN)
+        return s.mirror('XZ').mirror('YZ').scale(IN)
 
     def volume(self, s):
         return s.Volume()
@@ -464,8 +485,8 @@ class Model(object):
             ws.append(self.K.spline_wire([(x, y, z) for x, z in pts]))
         return self.K.loft(ws)
 
-    def box(self, *a):
-        return self.K.box(*a)
+    def box(self, x0, x1, y0, y1, z0, z1):
+        return self.K.box(min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), min(z0, z1), max(z0, z1))
 
     def cyl(self, r, p0, p1):
         return self.K.cyl(r, p0, p1)
@@ -534,10 +555,25 @@ class Model(object):
         return (sign * x, z)
 
     def _drive_setup(self):
+        # dead centres at swing -dc (just past closed) and swing_max + do (just past open), chosen so that
+        # the crank, sitting overcentre_deg past each dead centre on its stop, holds the links exactly
+        # closed / exactly open
+        self.dc = self.do = 0.0
+        for _ in range(6):
+            self._drive_geometry()
+            e_c = self.swing(0.0)
+            e_o = self.swing_max() - self.swing(self.D)
+            self.dc += e_c
+            self.do += e_o
+            if abs(e_c) < 1e-5 and abs(e_o) < 1e-5:
+                break
+        self._drive_geometry()
+
+    def _drive_geometry(self):
         p = self.P
         self.C = (p['crank_x'], self.zs + p['crank_dz'])
         C = self.C
-        Ac, Ao = self.rocker_tip(0.0), self.rocker_tip(self.swing_max())
+        Ac, Ao = self.rocker_tip(-self.dc), self.rocker_tip(self.swing_max() + self.do)
         d1, d2 = math.dist(C, Ac), math.dist(C, Ao)
         self.coupler = (d1 + d2) / 2
         self.crank_r = abs(d1 - d2) / 2
@@ -558,17 +594,12 @@ class Model(object):
         self.psi_o = math.atan2(Po[1] - C[1], Po[0] - C[0])
         # assembly mode: side of the rocker the coupler lies on (constant along the motion)
         mid = self.swing_max() / 2
-        self.sigma = None
         # which way does the crank turn from closed toward open?
         best = None
         for sdir in (1.0, -1.0):
             turn = (sdir * (self.psi_o - self.psi_c)) % (2 * math.pi)
             psi_m = self.psi_c + sdir * turn / 2
             P = (C[0] + r * math.cos(psi_m), C[1] + r * math.sin(psi_m))
-            for sg in (1.0, -1.0):
-                th = self._rocker_from_pin(P, sg)
-                if th is not None and best is None and abs(th - mid) < mid:
-                    pass
             ths = [self._rocker_from_pin(P, sg) for sg in (1.0, -1.0)]
             cand = [(abs(th - mid), sdir, sg) for th, sg in zip(ths, (1.0, -1.0)) if th is not None]
             for cnd in cand:
@@ -633,11 +664,15 @@ class Model(object):
         return th
 
     def lock_state(self, d_deg):
-        if d_deg <= self.oc + 1e-9:
-            return 'LOCKED CLOSED (crank %.1f deg past dead centre)' % (self.oc - d_deg)
-        if d_deg >= self.D - self.oc - 1e-9:
-            return 'LOCKED OPEN (crank %.1f deg past dead centre)' % (d_deg - (self.D - self.oc))
-        return 'moving (unlocked)'
+        if d_deg <= 1e-6:
+            return 'LOCKED CLOSED (crank on its stop, %.0f deg past dead centre)' % self.oc
+        if d_deg >= self.D - 1e-6:
+            return 'LOCKED OPEN (crank on its stop, %.0f deg past dead centre)' % self.oc
+        if d_deg <= self.oc:
+            return 'unlocking / locking: %.1f deg of crank to the closed dead centre' % (self.oc - d_deg)
+        if d_deg >= self.D - self.oc:
+            return 'unlocking / locking: %.1f deg of crank to the open dead centre' % (d_deg - (self.D - self.oc))
+        return 'moving'
 
     def solve(self, d_deg):
         return self.swing(d_deg)
@@ -672,26 +707,36 @@ class Model(object):
         return None
 
     def world_motion(self, name, d_deg, sol=None):
-        """same motion in FreeCAD space (mm, model mirrored in y): y-rotations keep their angle"""
+        """same motion in FreeCAD space (mm, model turned 180 deg about Z): x and y flip sign, and rotations
+        about the x or y axis reverse"""
         mo = self.motion_model(name, d_deg)
         if mo is None:
             return None
         if mo[0] == 'move':
             v = mo[1]
-            return ('move', (v[0] * IN, -v[1] * IN, v[2] * IN))
+            return ('move', (-v[0] * IN, -v[1] * IN, v[2] * IN))
         _, ax, deg, c = mo
-        if ax == (1, 0, 0):
-            deg = -deg
-        return ('rot', ax, deg, (c[0] * IN, -c[1] * IN, c[2] * IN))
+        return ('rot', ax, -deg, (-c[0] * IN, -c[1] * IN, c[2] * IN))
+
+    def drive_stations(self):
+        out = ['F']
+        if self.P['rear_drive'] >= 0.5:
+            out.append('R')
+        return out
 
     def coupler_points(self, d_deg):
         th = self.swing(d_deg)
-        return {'CouplerR': (self.crank_pin(d_deg, 1), self.rocker_tip(th, 1)),
-                'CouplerL': (self.crank_pin(d_deg, -1), self.rocker_tip(th, -1))}
+        out = {}
+        for stn in self.drive_stations():
+            sfx = '' if stn == 'F' else '_Aft'
+            out['CouplerR' + sfx] = (self.crank_pin(d_deg, 1), self.rocker_tip(th, 1))
+            out['CouplerL' + sfx] = (self.crank_pin(d_deg, -1), self.rocker_tip(th, -1))
+        return out
 
-    def coupler_shape(self, A, B):
-        F = [s for s in self.st if s[0] == 'F'][0]
-        return self.bar_xz(A, B, 0.3, *self.planes(F[1], F[2])['coupler'])
+    def coupler_shape(self, A, B, name='CouplerR'):
+        stn = 'R' if name.endswith('_Aft') else 'F'
+        S = [s for s in self.st if s[0] == stn][0]
+        return self.bar_xz(A, B, 0.3, *self.planes(S[1], S[2])['coupler'])
 
     # ---------- build all parts closed (model space, inches) ----------
     def build(self):
@@ -707,12 +752,13 @@ class Model(object):
         ylo, yhi = st[0] - 1, st[-1] + 1
 
         lower = self.box(-30, 30, ylo, yhi, -40, zs)                    # whole lower half moves
-        shells = K.common(skin, lower)
+        shells = K.common(skin, self.box(-30, 30, ylo, yhi, -40, zs - p['split_gap']))
         v_skin, v_sh = K.volume(skin), K.volume(shells)
         if v_sh < 0.05 * v_skin:
             raise RuntimeError('clamshell cut failed (skin %.1f in3, shells %.3f in3)' % (v_skin, v_sh))
-        shR = K.common(shells, self.box(0, 30, ylo, yhi, -40, 40))
-        shL = K.common(shells, self.box(-30, 0, ylo, yhi, -40, 40))
+        kg = p['keel_gap'] / 2
+        shR = K.common(shells, self.box(kg, 30, ylo, yhi, -40, 40))
+        shL = K.common(shells, self.box(-30, -kg, ylo, yhi, -40, 40))
 
         W2 = p['tire_W'] / 2
         s0 = (-(W2 + 0.8), 0.0, 0.0)
@@ -752,6 +798,7 @@ class Model(object):
         Ix, Iz = self.I
         lay_band = K.cut(inner, self.loft(t + 0.4, inner_st))          # 0.4 in deep frame round the shell inside
         parts = {}
+        holes = []
         ribsR, ribsL = [], []
         for name, face, d in self.st:
             pl = self.planes(face, d)
@@ -786,10 +833,11 @@ class Model(object):
                     bars.append(self.cyl(0.13, (sx * qx, min(pl['links'][0], pl['rib'][0]) - 0.03, qz),
                                          (sx * qx, max(pl['links'][1], pl['rib'][1]) + 0.03, qz)))
                 lst.append(self.U(frame, *bars))
-            if name == 'F':
-                # rocker arms on the front outer links
+            if name == 'F' or (name == 'R' and p['rear_drive'] >= 0.5):
+                sfx = '' if name == 'F' else '_Aft'
+                # rocker arms on the outer links at this station
                 for nm, sx in (('LinkTR', 1), ('LinkTL', -1)):
-                    a0 = self.rocker_tip(0.0, sx)
+                    a0 = self.rocker_tip(0.0, sx)                      # closed (locked) position
                     arm = self.bar_xz((sx * Tx, Tz), a0, 0.35, *pl['arm'])
                     pin = self.cyl(0.13, (sx * Tx, pl['links'][0], Tz), (sx * Tx, pl['arm'][1], Tz))
                     apin = self.cyl(0.11, (a0[0], pl['arm'][0], a0[1]), (a0[0], pl['coupler'][1] + 0.03, a0[1]))
@@ -797,7 +845,7 @@ class Model(object):
                 Cx, Cz = self.C
                 rp = p['pinion_r']
                 # cranks: arm + hub + crank pin (into the coupler plane) + shaft (to the support plate) + pinion
-                for nm, sx in (('CrankR', 1), ('CrankL', -1)):
+                for nm, sx in (('CrankR' + sfx, 1), ('CrankL' + sfx, -1)):
                     cc = (sx * Cx, Cz)
                     P0 = self.crank_pin(0.0, sx)
                     crank = self.U(self.bar_xz(cc, P0, 0.4, *pl['crank']),
@@ -841,24 +889,26 @@ class Model(object):
                         sp = (sx * (Cx + 0.75 * self.crank_r * math.cos(ps)), Cz + 0.75 * self.crank_r * math.sin(ps))
                         stops.append(self.cyl(0.09, (sp[0], pl['crank'][0], sp[1]), (sp[0], pl['support'][1], sp[1])))
                 bracket = self.U(bracket, support, guide, *(standoffs + gblocks + stops))
-                parts['Rack'] = rack
+                parts['Rack' + sfx] = rack
                 ytop = self.sec.hit(ydm, 0.0, r_hi, 0.0, 1.0)[1]
-                # cable: push-pull inner wire from the rack top, up through its casing and aft to the cockpit
+                # cable: push-pull inner wire from the rack top, up through its casing, through the bulkhead and
+                # out the top of the fairing toward the gear leg / cockpit
                 wire = self.cyl(0.05, (0.0, ydm, r_hi), (0.0, ydm, ytop - 0.7))
+                cas_end = (0.0, ydm - 6.0 * d, ytop + 2.5)
                 casing = self.U(self.cyl(0.16, (0.0, ydm, sw_hi + 0.5), (0.0, ydm, ytop - 0.6)),
-                                self.cyl(0.16, (0.0, ydm, ytop - 0.6), (0.0, ydm - 6.0, ytop + 2.5)))
+                                self.cyl(0.16, (0.0, ydm, ytop - 0.6), cas_end))
                 if sw_hi + 0.5 > ytop - 1.0:
                     raise RuntimeError('no room above the rack for the cable casing; shorten the travel (pinion_r)')
-                parts.update(CableWire=wire, CableCasing=casing)
+                parts['CableWire' + sfx] = wire
+                parts['CableCasing' + sfx] = casing
+                holes.append(self.cyl(0.3, (0.0, ydm, ytop - 0.6), cas_end))
             parts['Bracket_' + name] = bracket
             for nm, s in links.items():
                 parts[nm + '_' + name] = s
 
-        if 'CableCasing' in parts:
-            ydm = sum(self.planes(self.y17f, 1.0)['gear']) / 2
-            trv = self.P['pinion_r'] * math.radians(self.D)
-            ytop = self.sec.hit(ydm, 0.0, self.C[1] + (trv + 0.4 if self.sdir > 0 else 0.4), 0.0, 1.0)[1]
-            bh17 = K.cut(bh17, self.cyl(0.3, (0.0, ydm, ytop - 0.6), (0.0, ydm - 6.0, ytop + 2.5)))   # cable hole
+        for h in holes:                                               # cable holes through the bulkheads
+            bh17 = K.cut(bh17, h)
+            bh18 = K.cut(bh18, h)
         parts.update(FixedShell=fixed, ShellRight=self.U(shR, *ribsR), ShellLeft=self.U(shL, *ribsL), Seal73=seal73,
                      Bulkhead17=bh17, Bulkhead18=bh18, Wheel15=wheel, Axle16=axle, Strut13=strut, BracketA=bracketA)
         if bht is not None:
@@ -878,7 +928,7 @@ class Model(object):
     def posed(self, parts, th_deg):
         out = {n: self.pose_one(n, s, th_deg) for n, s in parts.items()}
         for n, (A, B) in self.coupler_points(th_deg).items():
-            out[n] = self.coupler_shape(A, B)
+            out[n] = self.coupler_shape(A, B, n)
         return out
 
     # ---------- checks ----------
@@ -1068,9 +1118,13 @@ class BedePart(object):
             role = obj.Role
             beta = float(obj.DoorAngle) if role in GROUPS else 0.0
             import FreeCAD as App
-            if role in ('CouplerR', 'CouplerL'):
-                A, B = m.coupler_points(beta)[role]
-                obj.Shape = m.K.to_world(m.coupler_shape(A, B))
+            if role.startswith('Coupler'):
+                cp = m.coupler_points(beta)
+                if role not in cp:
+                    obj.Shape = Part.Shape()
+                    return
+                A, B = cp[role]
+                obj.Shape = m.K.to_world(m.coupler_shape(A, B, role))
                 obj.Placement = App.Placement()
                 return
             if role not in parts:
