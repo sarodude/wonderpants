@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
 # YOUR wheel fairing (rebuilt from the mold sections in WheelPants) with its WHOLE LOWER HALF as a
-# two-piece clamshell on PARALLEL LINKS. Each half hangs on two parallel links at the front bulkhead,
-# the rear bulkhead and a tail station; swinging the links moves the shell out (and a little down),
-# then up, without tilting. Only streamwise seams (top/bottom split line and keel), plain split-line
-# joint, everything inside. Drive with OVER-CENTRE LOCKS at both ends, at BOTH bulkheads: at each, a
-# push-pull cable moves a rack between two counter-rotating pinions; each pinion carries a crank that
-# drives a rocker arm on the outer link through a coupler. Each crank's dead centres sit just past
-# closed and just past open, and it runs 10 deg beyond each onto a stop: locked, the shells sit
-# exactly closed (or open), and unlocking means dragging them back through dead centre against the
-# keel strip. Air loads (closed) and shell weight (open) push the cranks onto their stops.
+# two-piece clamshell on PARALLEL LINKS at the front bulkhead, the rear bulkhead and a tail station. The
+# shells move out (and a little down), then up, without tilting. Only streamwise seams, everything inside.
+# OVER-CENTRE LOCKS at both ends, at both bulkheads: each crank drives a rocker arm on an outer link through a
+# coupler; its dead centres sit just past closed and open and it runs 10 deg beyond each onto a stop.
+# DRIVE (2026-12-11): each crank shaft carries a DRUM. Bands, anchored on the drums and on a SLIDER between
+# them, turn the two drums in opposite directions and keep them in step (a rack and pinion made of bands;
+# the bands are not drawn). Cased PULL-PULL cables: the CLOSE cable pulls the slider up from its top; the
+# OPEN cable comes down beside it, round a return pulley, and pulls it down from its bottom. FAIL OPEN: the
+# open side is the strong side; any overload release belongs on the close side, at the actuator.
+# PLATES: links are PAIRS of 1/8 in G-10 straddling the bracket ears and the shell ribs (pins in double
+# shear); couplers 1/8 in; rocker arms, cranks, bearing and support plates 1/4 in; bracket and ribs 3/16 in.
+# 5/16 in shoulder-screw pivots in reamed holes; 1/2 in crank shafts in bronze bushings.
+# VENTS: four slots in the upper half just aft of the axle keep the inside at low pressure, so in flight
+# the air load pulls the shells CLOSED.
 # PARAMETRIC FreeCAD model. The slider is the DRIVE CRANK angle (0 = locked closed, about 210 = locked open).
-# REAL PARTS: McMaster 5172T57 pinions (20 pitch, 24 teeth) on 1/2 in shafts in two bronze bushings each, 5174T1
-# racks back to back on a 1/4 in G-10 spacer, 5/16 in shoulder-screw pivots in flanged bronze bushings, 1/4 in G-10
-# plates. Pinions and racks are drawn as their outside envelopes (no teeth); McMaster's own CAD has the teeth.
-# VENTS: four slots in the upper half just aft of the axle (vent_area, 2 sq in per pant) keep the inside at low
-# pressure, so in flight the air load pulls the shells CLOSED.
 # PART NAMES FOLLOW THE AIRCRAFT (front = nose, right = pilot's right). As modelled this is the RIGHT
 # main-gear pant: the gear leg comes in from its left (inboard) side. Parts ending _Aft are the rear drive.
 #
@@ -211,7 +211,7 @@ def _main():
                 r = m.report(b)
                 self.out.setText('Drive crank %.1f deg -> links %.1f deg\n%s\n'
                                  'Shells %.2f in out, %.2f in up; lowest point %.2f in above ground\n'
-                                 'Width %.1f in; rack moved %.2f in\n'
+                                 'Width %.1f in; slider moved %.2f in\n'
                                  'Crank %.2f in, coupler %.2f in; drive needed for 1 in ground clearance: %s deg'
                                  % (b, r['link_swing'], m.lock_state(b), r['shell_out'], r['shell_up'],
                                     r['door_ground_clearance'], r['width_open'],

@@ -1,4 +1,4 @@
-# Loads and sizing (as of `pr-v07`)
+# Loads and sizing (as of `pr-v08`)
 
 ## Design speeds
 
@@ -43,62 +43,62 @@ goes into the keel strip and the split-line joint, which must be built as bearin
 | Case | Load | Goes into |
 |---|---|---|
 | C1 closed, 250 KIAS, vented | 90 in, 55 up | keel strip, split joint |
-| C2 closed, 250 KIAS, vents blocked + nose leak | 401 out, 262 down | the lock (crank on its stop) |
+| C2 closed, 250 KIAS, vents blocked + nose leak (designed out, not sized) | 401 out, 262 down | the lock (crank on its stop) |
 | O1 open, 120 KIAS, flat plate | ±144 lateral (Cn 1.2 on 2.46 ft²), ±64 vertical, 42 aft (Cd 1.4 on 0.62 ft²) | links, lock, pins |
 | O2 open, landing, 15 g | ±32 vertical (shell about 2.1 lb), ±10.5 fore-aft and lateral (5 g) | links, pins |
 
 Assumptions: any one link station carries 60% of a shell's in-plane load; either drive carries
 75% of the drive torque. Shell weight is for a 2.8 mm PETG print; a glass shell is similar.
 
-## Mechanism forces (`fairing-locks/src/loads.py`)
+## Design rules (2026-12-11)
 
-| | Limit |
-|---|---|
-| Coupler, C2 | 1,114 lbf |
-| Coupler, O1 | 282 lbf |
-| Crank stop, C2 | about 100 lbf |
-| Rack force per drive, realistic actuation (120 KIAS, 10° sideslip, 12 lbf side, weight + 10 lbf) | about 113 lbf |
-| Rack force per drive, flat-plate gust mid-travel | about 1,000 lbf |
+- **Fail open.** The open side of the drive (open cable, its casing, the return pulley, and the
+  holding feature at the actuator, or a pawl at the drum) holds a closing gust mid-travel. Any
+  overload release goes on the close side.
+- **C2 is designed out:** several vent slots that can't all block, and an inspected seal at the
+  nose. It is no longer a sizing case.
 
-The cable chosen is rated 130 lb push, so actuation margin is thin. No cable can hold the
-mid-travel gust case: the actuator end needs an override or slip so a gust drives the shells to
-an end stop rather than stripping the gears.
+## Mechanism stresses at ultimate (`fairing-locks/src/sizing.py`)
 
-Each over-centre lock holds in one direction: closed, against opening loads; open, against
-closing loads. A load the other way moves the crank toward dead centre (0.41° of link swing
-closed, 2.5° open), where the toggle itself stops it. The ball-plunger detents return the crank
-to its stop.
+Cases: O1 = open and locked, flat plate at 120 KIAS. G = closing gust held mid-travel (worst
+position, crank 105°). A = realistic actuation (limit). Each link station takes 60% of a shell's
+load; each drive takes 75% of the drive torque.
 
-## Checks at ultimate (C2 included)
+| Part | Case | Load | Stress | Against |
+|---|---|---|---|---|
+| Coupler 1/8 × 3/4 G-10 | G | 475 lbf | 8.7 ksi net, 12.2 ksi bearing | 35–50 ksi tensile; bearing not verified |
+| Pin 5/16 shoulder screw | G | 475 lbf | 6.2 ksi single shear | 140 ksi tensile screw |
+| Rocker arm 1/4 × 7/8 G-10 | G | 573 lb·in | 18.0 ksi root bending | flexural not verified |
+| Outer link pair 2 × 1/8 × 13/16 | G | 573 lb·in | 20.8 ksi root bending | flexural not verified |
+| Crank 1/4 × 7/8 G-10 | G | 465 lb·in | 14.6 ksi root bending | flexural not verified |
+| Crank shaft 1/2 in | G | 475 lbf at 0.62 in, 465 lb·in | 40.8 ksi von Mises | C25 steel; yield not verified |
+| Crank stop screw | O1 | 144 lbf | — | crank on its stop; bands and cables unloaded |
+| Link pair, axial | O1 | 130 lbf | 1.7 ksi bearing per plate | — |
+| Link pair, fore-aft sway | O1 + 5 g | 24 lbf per link | 1.2 ksi | the pair acts as a box section |
+| Band, per drum, if the cable holds | G | 775 lbf | — | belt or cable rating |
+| Open cable, per drive, if it holds | G | 1,549 lbf | — | cable rating |
+| Anti-close pawl at the drum, if one holds | G | 664 lbf | — | keeps bands and cables unloaded |
+| Drive cable, realistic actuation | A | 113 lbf per drive | — | actuation force |
 
-| Item | Stress | Against |
-|---|---|---|
-| 5/16 in alloy shoulder screw, single shear | about 22 ksi | 140 ksi tensile screw; large margin |
-| G-10 coupler 1/4 × 3/4 in, net section | about 21 ksi | 35–50 ksi tensile (McMaster listing) |
-| Bronze bushing, projected area | about 14 ksi | **not verified** |
-| G-10 bearing at the bushing OD | about 15 ksi | **not verified** |
-| Crank shaft 1/2 in, bending (pin overhangs the bushing by about 0.75 in) | **about 100 ksi** | fails; O1 alone gives about 26 ksi |
-| Pinion tooth (Lewis), realistic actuation | about 7 ksi | steel; fine |
-
-The crank shaft in C2 is the weak point. Options: make C2 impossible (vents that can't all
-block, a reliable nose seal), or rework the crank into a fork around the coupler so the pin is
-in double shear and the overhang goes away.
+**Open decision:** hold the gust with the open cable (1/8 in class cable and a strong return
+pulley and actuator), or with a pawl at each drum that blocks closing until the close cable lifts
+it, so the cables only ever see actuation loads.
 
 ## Materials
 
-- Plates (links, rocker arms, cranks, couplers, brackets, bearing and support plates, rack
-  spacers, ribs): 1/4 in glass/epoxy (G-10, or the user's own flat layup). These parts are
-  limited by pin bearing and strength, not stiffness, so glass is the right choice.
+- Plates: 1/8 in G-10 for link pairs and couplers, 3/16 in for brackets, ears and ribs, 1/4 in
+  for rocker arms, cranks, bearing and support plates (or the user's own flat glass layup). These
+  parts are limited by pin bearing and strength, not stiffness, so glass is the right choice.
 - Carbon, if anywhere, belongs in the shells, where bending stiffness over large panels keeps
   the seams flush under the vent and air loads.
 - The rocker arm and its link should become one stiff part; a forged or hybrid part suits it.
 
 ## Open items
 
-- Crank-shaft margin in C2.
-- Bronze and G-10 bearing allowables.
-- Face-mount collar part number.
-- Real gear leg geometry; tire size if it changes.
-- Actuator choice and its override.
-- Nesting the plates (the G-10 sheet count is an estimate).
+- Pawl or cable for holding the gust; belt or cable ratings; return pulley size.
+- G-10 bearing and flexural allowables; crank shaft yield.
+- Face-mount collar part number; drum design and band clamps.
+- Real gear leg geometry; cable routing; tying front and rear drives together.
+- Actuator choice and the close-side overload release.
+- Nesting the plates (G-10 counts are estimates).
 - Open-configuration CFD.

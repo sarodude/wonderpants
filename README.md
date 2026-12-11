@@ -3,7 +3,9 @@
 Retractable-clearance wheel pants: from a model of the Bede patent (US 3,750,986) to a
 parallel-link clamshell on a scaled mold fairing, with over-centre locks, vents and catalog parts.
 
-**Current design:** `fairing-locks/Fairing_parallel_clamshell_locks.FCMacro` (tag `pr-v07`).
+**Current design:** `fairing-locks/Fairing_parallel_clamshell_locks.FCMacro` (tag `pr-v08`): parallel-link
+clamshell, over-centre locks at both bulkheads, band-and-drum drive on cased pull-pull cables,
+designed to fail open.
 
 ![current design](fairing-locks/media/clamshell_locks.gif)
 
@@ -38,7 +40,7 @@ FreeCAD or CadQuery) and assume the working folders they were run from; adjust p
 ## History
 
 One commit per iteration, dated when it happened. Tags: `bede-v1` … `bede-v3`, `pr-v01` …
-`pr-v07`, matching the folders the macros were downloaded to. A commit marked `[regenerated]`
+`pr-v08`, matching the folders the macros were downloaded to. A commit marked `[regenerated]`
 was rebuilt from a saved library rather than from the file that was run. See
 `docs/design-log.md` for the story of each step.
 

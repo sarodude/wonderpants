@@ -198,3 +198,43 @@ See `docs/cfd.md`. Drag coefficient 0.038–0.040 on frontal area, 3.2 lbf per p
 - Checks: every part pair clear at crank 0, 6, 10, 40, 105, 150, 180, 195, 200, 203, 206 and
   209.5°; shells clear every 4° and every 1° from 60° to 140°; FreeCAD motion matches.
 - Sizing and open items: `docs/loads-and-sizing.md`.
+
+### `pr-v08` — drums, pull-pull cables, fail-open, thin plates (2026-12-11)
+
+Decisions made with the user on 2026-12-11:
+
+- **Fail open.** Any drive failure must leave the pants open or locked, never stuck near closed:
+  closed, the shells sit 0.25 in below the tire, so a landing with them closed puts them on the
+  runway first. The open side of the drive is the strong side; any overload release belongs on
+  the close side, at the actuator.
+- **"Vents blocked plus a nose leak" is designed out, not sized for.** That case had driven the
+  1/4 in plates and failed the crank shaft. Several vent slots and an inspected nose seal make it
+  a failure to prevent. The open flat-plate case and the held-open gust now govern.
+- **Drums instead of rack and pinions.** Each crank shaft carries a drum. Two bands per drum, each
+  anchored on the drum and on a slider between the drums, make the drums turn in opposite
+  directions and stay in step. The crank turns only about 210°, so the bands are clamped and
+  cannot skip. Timing belt for the prototype; belt or stainless cable for flight.
+- **Cased pull-pull cables instead of push-pull.** The close cable pulls the slider up from its
+  top. The open cable comes down beside the slider, round a return pulley, and pulls it down from
+  its bottom (the slider moves down as the shells open). Casings make gear-leg flex irrelevant.
+- **Thin plates.** Each link is a pair of 1/8 in G-10 plates straddling a 3/16 in bracket ear
+  (top) and the 3/16 in shell rib (bottom), so pins are in double shear and the pair resists the
+  fore-aft drag of an open shell. Couplers 1/8 in. Rocker arms, cranks, bearing and support plates
+  stay 1/4 in, because they carry bending in the held-open gust case. Pins run in reamed holes;
+  the 1/2 in crank shafts keep bronze bushings.
+- At the narrow tail station the rib sits behind the link pair with spacer sleeves between the
+  plates, because the rib frame and the pivots would otherwise share a plane.
+- Outer links 13/16 in wide (they carry the drive bending next to the rocker arm), inner links
+  3/4 in. The 7/8 in outer links grazed the upper half at the open dead centre.
+- The stack is 3.19 in deep (was 3.94), so the rear bulkhead went back to y = −8.1 and the tail
+  station to −11.5.
+- Kinematics unchanged: crank turn 209.5°, slider travel 2.19 in, same ground clearances.
+- Checks: every part pair clear at crank 0, 6, 10, 40, 70, 105, 130, 150, 180, 195, 200, 206 and
+  209.5°; links clear the upper half every 1° from 180° to open; shells clear every 4° and every
+  1° from 60° to 140°; nothing outside the skin; FreeCAD motion matches.
+- Sizing (`fairing-locks/src/sizing.py`, `docs/loads-and-sizing.md`): with the cable holding a
+  closing gust mid-travel, the open cable of one drive sees about 1,550 lbf at ultimate (775 per
+  band). A pawl at each drum that stops closing motion until the close cable lifts it would keep
+  that load off the bands and cables (about 660 lbf on the pawl). Not decided yet.
+- Priced parts (McMaster) dropped from about $2,018 to about $638 for two pants, before drums,
+  bands, cables and pulleys, which are not priced yet.
