@@ -19,6 +19,7 @@ designed to fail open.
 | `fairing-parallel/` | Parallel-link clamshell with a yoke drive; superseded |
 | `fairing-locks/` | Parallel-link clamshell with over-centre locks at both bulkheads: the current design |
 | `cfd/` | OpenFOAM case template, STL, post-processing and vent model |
+| `demo/` | Printed 1:4 hand-held demo, generated from the real design (gears, knob, M2/M3 screws); STLs in `demo/stl/` |
 | `docs/` | Design log, loads and sizing, CFD summary, parts list |
 
 Each design folder has its macro at the top, `src/` with the library the macro embeds plus the
@@ -40,7 +41,7 @@ FreeCAD or CadQuery) and assume the working folders they were run from; adjust p
 ## History
 
 One commit per iteration, dated when it happened. Tags: `bede-v1` … `bede-v3`, `pr-v01` …
-`pr-v08`, matching the folders the macros were downloaded to. A commit marked `[regenerated]`
+`pr-v08`, matching the folders the macros were downloaded to; `demo-vNN` for the printed demo. (Earlier text: matching the folders the macros were downloaded to. A commit marked `[regenerated]`
 was rebuilt from a saved library rather than from the file that was run. See
 `docs/design-log.md` for the story of each step.
 

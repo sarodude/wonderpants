@@ -1,0 +1,66 @@
+Item,Qty,Type,Size (mm) / spec,Notes
+FixedShell_front,1,Print,70 x 104 x 49,
+FixedShell_rear,1,Print,70 x 172 x 49,
+ShellRight_front,1,Print,35 x 104 x 49,
+ShellRight_rear,1,Print,35 x 172 x 49,
+ShellLeft_front,1,Print,35 x 104 x 49,
+ShellLeft_rear,1,Print,35 x 172 x 49,
+Seal73_front,1,Print,6 x 95 x 34,Print in TPU
+Seal73_rear,1,Print,6 x 147 x 42,Print in TPU
+Bracket_F_plate_1,1,Print,45 x 16 x 3,
+Bracket_F_plate_2,1,Print,12 x 12 x 3,Pad for the post: glue to the front bulkhead
+Bracket_F_ear_1,1,Print,14 x 12 x 3,
+Bracket_F_ear_2,1,Print,14 x 12 x 3,
+Bracket_F_post,1,Print,6 x 6 x 28,Glue between the pad and the cover
+Bracket_F_cover,1,Print,36 x 30 x 6,
+Bracket_R_1,1,Print,14 x 12 x 3,
+Bracket_R_2,1,Print,14 x 12 x 3,
+Bracket_R_3,1,Print,45 x 16 x 3,
+Bracket_T_1,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
+Bracket_T_2,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
+Bracket_T_3,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
+Bracket_T_4,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
+Bracket_T_5,1,Print,45 x 16 x 3,Tail station: spacer sleeves (small) and back plate
+Idler,1,Print,17 x 17 x 32,
+Knob,1,Print,16 x 16 x 6,Press onto the idler shaft after it is through the nose
+Axle16,1,Print,39 x 13 x 13,Wheel axle stub (glue the wheel on)
+Bulkhead17,1,Print,57 x 39 x 3,
+Bulkhead18,1,Print,60 x 44 x 3,
+BulkheadTail,1,Print,54 x 42 x 3,
+CouplerL,1,Print,15 x 11 x 3,
+CouplerR,1,Print,15 x 11 x 3,
+CrankL,1,Print,17 x 17 x 10,Supports under the gear rim
+CrankR,1,Print,17 x 17 x 10,Supports under the gear rim
+LinkIL_F_1,1,Print,12 x 25 x 3,
+LinkIL_F_2,1,Print,12 x 25 x 3,
+LinkIL_R_1,1,Print,12 x 25 x 3,
+LinkIL_R_2,1,Print,12 x 25 x 3,
+LinkIL_T_1,1,Print,12 x 25 x 3,
+LinkIL_T_2,1,Print,12 x 25 x 3,
+LinkIR_F_1,1,Print,12 x 25 x 3,
+LinkIR_F_2,1,Print,12 x 25 x 3,
+LinkIR_R_1,1,Print,12 x 25 x 3,
+LinkIR_R_2,1,Print,12 x 25 x 3,
+LinkIR_T_1,1,Print,12 x 25 x 3,
+LinkIR_T_2,1,Print,12 x 25 x 3,
+LinkTL_F_1,1,Print,12 x 25 x 3,
+LinkTL_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm
+LinkTL_R_1,1,Print,12 x 25 x 3,
+LinkTL_R_2,1,Print,12 x 25 x 3,
+LinkTL_T_1,1,Print,12 x 25 x 3,
+LinkTL_T_2,1,Print,12 x 25 x 3,
+LinkTR_F_1,1,Print,12 x 25 x 3,
+LinkTR_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm
+LinkTR_R_1,1,Print,12 x 25 x 3,
+LinkTR_R_2,1,Print,12 x 25 x 3,
+LinkTR_T_1,1,Print,12 x 25 x 3,
+LinkTR_T_2,1,Print,12 x 25 x 3,
+Strut13,1,Print,60 x 8 x 76,Gear-leg stub: doubles as a handle
+Wheel15,1,Print,89 x 89 x 32,Mock tire
+M2 x 10 mm socket head cap screw,4,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
+M2 x 16 mm socket head cap screw,22,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
+M2 x 20 mm socket head cap screw,2,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
+M3 x 20 mm socket head cap screw,2,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
+M2 nylon-insert lock nut,28,Buy,DIN 985,
+M3 nylon-insert lock nut,2,Buy,DIN 985,
+M2 washers (optional),56,Buy,DIN 125,Only if a joint needs shimming
