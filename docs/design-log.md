@@ -238,3 +238,12 @@ Decisions made with the user on 2026-12-11:
   that load off the bands and cables (about 660 lbf on the pawl). Not decided yet.
 - Priced parts (McMaster) dropped from about $2,018 to about $638 for two pants, before drums,
   bands, cables and pulleys, which are not priced yet.
+
+### Library refactor and a pin fix (2026-12-11)
+
+- The drive is now built by its own method (`build_drive`), so variants such as the printed demo
+  can swap it. Every part came out identical before and after (`src/partsig.py`).
+- Bug found while building the demo: at the rear and tail stations the drawn pivot pins had zero
+  length (the code assumed the links lie forward of the bracket). They now run through the bracket
+  plate and both link plates. Only `Bracket_R` and `Bracket_T` changed; clash checks at crank 0,
+  40, 105, 180, 200 and 209.5° are clear.

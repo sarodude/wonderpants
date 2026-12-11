@@ -856,7 +856,10 @@ class Model(object):
             bx = min(Tx + 0.4, hw - 0.15)
             plate = self.extrude_xz([(-bx, Iz - 0.4), (bx, Iz - 0.4), (bx, zs + 0.6), (-bx, zs + 0.6)], *pl['bracket'])
             plate = K.common(plate, inner)
-            pins = [self.cyl(pr, (sx * px, pl['bracket'][0], pz), (sx * px, pl['links'][1] + 0.05, pz))
+            # pivot pins through the bracket plate and both link plates (either direction from the bulkhead)
+            py0 = min(pl['bracket'][0], pl['links'][0]) - (0.05 if d < 0 else 0.0)
+            py1 = max(pl['bracket'][1], pl['links'][1]) + (0.05 if d > 0 else 0.0)
+            pins = [self.cyl(pr, (sx * px, py0, pz), (sx * px, py1, pz))
                     for sx in (1, -1) for (px, pz) in ((Tx, Tz), (Ix, Iz))]
             # ears: the part of the bracket that sits between the two plates of each link pair
             if name == 'T':
@@ -894,82 +897,7 @@ class Model(object):
                     pin = self.cyl(pr, (sx * Tx, pl['links'][0], Tz), (sx * Tx, pl['arm'][1], Tz))
                     apin = self.cyl(pr, (a0[0], pl['arm'][0], a0[1]), (a0[0], pl['coupler'][1] + 0.03, a0[1]))
                     links[nm] = self.U(links[nm], arm, pin, apin)
-                Cx, Cz = self.C
-                rp = p['pinion_r']
-                # cranks: plate + crank pin (into the coupler plane) + shaft (bearing plate to support plate) + drum
-                for nm, sx in (('CrankR' + sfx, 1), ('CrankL' + sfx, -1)):
-                    cc = (sx * Cx, Cz)
-                    P0 = self.crank_pin(0.0, sx)
-                    crank = self.U(self.bar_xz(cc, P0, p['arm_w'], *pl['crank']),
-                                   self.cyl(pr, (P0[0], pl['coupler'][0] - 0.03, P0[1]), (P0[0], pl['crank'][1], P0[1])),
-                                   self.cyl(p['shaft_d'] / 2, (cc[0], pl['crank'][0], cc[1]), (cc[0], pl['support'][1], cc[1])),
-                                   self.cyl(rp + 0.02, (cc[0], pl['gear'][0], cc[1]), (cc[0], pl['gear'][1], cc[1])))
-                    parts[nm] = crank
-                # slider between the drums. Each drum carries two bands on two tracks, both leaving the drum at its
-                # inner side (x = +/-(Cx - rp)): one runs up to an anchor at the slider top, the other down to an
-                # anchor at the slider bottom, each wrapped and clamped on the drum. Pulling the slider down turns
-                # both drums one way (opposite senses), pulling it up turns them back: a rack and pinion made of
-                # bands, positive in both directions and unable to skip. Bands are not drawn.
-                hx = Cx - rp - p['band_t'] - 0.01
-                travel = rp * math.radians(self.D)
-                eng = 0.4                                   # band anchors kept clear of the tangent point
-                ydm = sum(pl['gear']) / 2
-                yrt = sum(pl['ret']) / 2
-                if self.sdir > 0:                           # slider moves down as the shells open
-                    r_lo, r_hi = Cz - eng, Cz + travel + eng
-                else:
-                    r_lo, r_hi = Cz - travel - eng, Cz + eng
-                slider = self.box(-hx, hx, pl['gear'][0], pl['gear'][1], r_lo, r_hi)
-                sw_lo = r_lo - (travel if self.sdir > 0 else 0.0)
-                sw_hi = r_hi + (travel if self.sdir < 0 else 0.0)
-                sup_x = Cx + rp + 0.45
-                top_sup = max(Cz + 1.85, sw_hi + 0.45)
-                bearing = K.common(self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, Cz + 1.2), (-sup_x, Cz + 1.2)],
-                                                   *pl['bearing']), inner)
-                # return pulley under the slider (axis along x): the OPEN cable comes down the 'ret' plane, turns
-                # 180 deg and pulls the slider down from its bottom; the CLOSE cable pulls the slider up from its top
-                r_pul = abs(yrt - ydm) / 2
-                zp = sw_lo - 0.1 - r_pul
-                pulley = self.U(self.cyl(r_pul, (-0.15, (ydm + yrt) / 2, zp), (0.15, (ydm + yrt) / 2, zp)),
-                                self.box(-0.35, 0.35, min(pl['gear'][0], pl['ret'][0]), pl['support'][1], zp - r_pul - 0.25, zp - r_pul - 0.05))
-                support = K.common(self.U(
-                    self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, top_sup), (-sup_x, top_sup)], *pl['support']),
-                    self.extrude_xz([(-0.35, zp - r_pul - 0.25), (0.35, zp - r_pul - 0.25), (0.35, Cz - 1.2), (-0.35, Cz - 1.2)], *pl['support'])),
-                    inner)
-                standoffs = [self.box(min(sx * 1.0, sx * 1.4),
-                                      max(sx * 1.0, sx * 1.4), pl['bracket'][0], pl['support'][1], Cz + 1.6, Cz + 1.9)
-                             for sx in (1, -1)]
-                # slider guide rails in the 'ret' plane, either side of the open cable
-                guide = self.U(*[self.box(min(sx * 0.2, sx * hx), max(sx * 0.2, sx * hx), pl['ret'][0], pl['ret'][1],
-                                          sw_lo - 0.1, sw_hi + 0.1) for sx in (1, -1)])
-                stops = []
-                for sx in (1, -1):
-                    rs = max(0.85 * self.crank_r, rp + 0.02 + 0.2)          # stop screw radius from the shaft
-                    off0 = math.degrees(math.asin(min(0.99, (p['arm_w'] / 2 + 0.125 + 0.01) / rs)))
-                    for dd, off in ((0.0, -off0), (self.D, off0)):
-                        ps = self.crank_angle(dd) + self.sdir * math.radians(off)
-                        sp = (sx * (Cx + rs * math.cos(ps)), Cz + rs * math.sin(ps))
-                        stops.append(self.cyl(0.125, (sp[0], pl['crank'][0], sp[1]), (sp[0], pl['support'][1], sp[1])))
-                bracket = self.U(bracket, support, bearing, guide, pulley, *(standoffs + stops))
-                parts['Slider' + sfx] = slider
-                ytop = self.sec.hit(ydm, 0.0, r_hi, 0.0, 1.0)[1]
-                # close cable: from the slider top up its casing; open cable: fixed runs (down the 'ret' plane to the
-                # pulley, and from the pulley up to the slider's lowest position) - it slides along itself
-                wire = self.cyl(0.05, (0.0, ydm, r_hi), (0.0, ydm, ytop - 0.7))
-                opn = self.U(self.cyl(0.05, (0.0, yrt, zp), (0.0, yrt, ytop - 0.7)),
-                             self.cyl(0.05, (0.0, ydm, zp), (0.0, ydm, sw_lo - 0.02)))
-                cas = []
-                for yy in (ydm, yrt):
-                    cas_end = (0.0, yy - 6.0 * d, ytop + 2.5)
-                    cas.append(self.U(self.cyl(0.16, (0.0, yy, sw_hi + 0.5), (0.0, yy, ytop - 0.6)),
-                                      self.cyl(0.16, (0.0, yy, ytop - 0.6), cas_end)))
-                    holes.append(self.cyl(0.3, (0.0, yy, ytop - 0.6), cas_end))
-                if sw_hi + 0.5 > ytop - 1.0:
-                    raise RuntimeError('no room above the slider for the cable casings; shorten the travel (pinion_r)')
-                parts['CableWire' + sfx] = wire
-                parts['CableCasing' + sfx] = cas[0]
-                parts['CableOpen' + sfx] = opn
-                parts['CasingOpen' + sfx] = cas[1]
+                bracket = self.build_drive(name, sfx, pl, d, inner, bracket, parts, holes)
             parts['Bracket_' + name] = bracket
             for nm, s in links.items():
                 parts[nm + '_' + name] = s
@@ -982,6 +910,90 @@ class Model(object):
         if bht is not None:
             parts['BulkheadTail'] = bht
         return parts
+
+    def build_drive(self, name, sfx, pl, d, inner, bracket, parts, holes):
+        """drive and lock parts at one station: cranks with drums, slider, return pulley, cables, bearing and
+        support plates, stops. Adds parts to `parts` and cable holes to `holes`; returns the station bracket
+        with the fixed drive parts added. (Separate so that variants, such as the printed demo, can swap it.)"""
+        p, K = self.P, self.K
+        pr = p['pin_d'] / 2
+        Cx, Cz = self.C
+        rp = p['pinion_r']
+        # cranks: plate + crank pin (into the coupler plane) + shaft (bearing plate to support plate) + drum
+        for nm, sx in (('CrankR' + sfx, 1), ('CrankL' + sfx, -1)):
+            cc = (sx * Cx, Cz)
+            P0 = self.crank_pin(0.0, sx)
+            crank = self.U(self.bar_xz(cc, P0, p['arm_w'], *pl['crank']),
+                           self.cyl(pr, (P0[0], pl['coupler'][0] - 0.03, P0[1]), (P0[0], pl['crank'][1], P0[1])),
+                           self.cyl(p['shaft_d'] / 2, (cc[0], pl['crank'][0], cc[1]), (cc[0], pl['support'][1], cc[1])),
+                           self.cyl(rp + 0.02, (cc[0], pl['gear'][0], cc[1]), (cc[0], pl['gear'][1], cc[1])))
+            parts[nm] = crank
+        # slider between the drums. Each drum carries two bands on two tracks, both leaving the drum at its
+        # inner side (x = +/-(Cx - rp)): one runs up to an anchor at the slider top, the other down to an
+        # anchor at the slider bottom, each wrapped and clamped on the drum. Pulling the slider down turns
+        # both drums one way (opposite senses), pulling it up turns them back: a rack and pinion made of
+        # bands, positive in both directions and unable to skip. Bands are not drawn.
+        hx = Cx - rp - p['band_t'] - 0.01
+        travel = rp * math.radians(self.D)
+        eng = 0.4                                   # band anchors kept clear of the tangent point
+        ydm = sum(pl['gear']) / 2
+        yrt = sum(pl['ret']) / 2
+        if self.sdir > 0:                           # slider moves down as the shells open
+            r_lo, r_hi = Cz - eng, Cz + travel + eng
+        else:
+            r_lo, r_hi = Cz - travel - eng, Cz + eng
+        slider = self.box(-hx, hx, pl['gear'][0], pl['gear'][1], r_lo, r_hi)
+        sw_lo = r_lo - (travel if self.sdir > 0 else 0.0)
+        sw_hi = r_hi + (travel if self.sdir < 0 else 0.0)
+        sup_x = Cx + rp + 0.45
+        top_sup = max(Cz + 1.85, sw_hi + 0.45)
+        bearing = K.common(self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, Cz + 1.2), (-sup_x, Cz + 1.2)],
+                                           *pl['bearing']), inner)
+        # return pulley under the slider (axis along x): the OPEN cable comes down the 'ret' plane, turns
+        # 180 deg and pulls the slider down from its bottom; the CLOSE cable pulls the slider up from its top
+        r_pul = abs(yrt - ydm) / 2
+        zp = sw_lo - 0.1 - r_pul
+        pulley = self.U(self.cyl(r_pul, (-0.15, (ydm + yrt) / 2, zp), (0.15, (ydm + yrt) / 2, zp)),
+                        self.box(-0.35, 0.35, min(pl['gear'][0], pl['ret'][0]), pl['support'][1], zp - r_pul - 0.25, zp - r_pul - 0.05))
+        support = K.common(self.U(
+            self.extrude_xz([(-sup_x, Cz - 1.3), (sup_x, Cz - 1.3), (sup_x, top_sup), (-sup_x, top_sup)], *pl['support']),
+            self.extrude_xz([(-0.35, zp - r_pul - 0.25), (0.35, zp - r_pul - 0.25), (0.35, Cz - 1.2), (-0.35, Cz - 1.2)], *pl['support'])),
+            inner)
+        standoffs = [self.box(min(sx * 1.0, sx * 1.4),
+                              max(sx * 1.0, sx * 1.4), pl['bracket'][0], pl['support'][1], Cz + 1.6, Cz + 1.9)
+                     for sx in (1, -1)]
+        # slider guide rails in the 'ret' plane, either side of the open cable
+        guide = self.U(*[self.box(min(sx * 0.2, sx * hx), max(sx * 0.2, sx * hx), pl['ret'][0], pl['ret'][1],
+                                  sw_lo - 0.1, sw_hi + 0.1) for sx in (1, -1)])
+        stops = []
+        for sx in (1, -1):
+            rs = max(0.85 * self.crank_r, rp + 0.02 + 0.2)          # stop screw radius from the shaft
+            off0 = math.degrees(math.asin(min(0.99, (p['arm_w'] / 2 + 0.125 + 0.01) / rs)))
+            for dd, off in ((0.0, -off0), (self.D, off0)):
+                ps = self.crank_angle(dd) + self.sdir * math.radians(off)
+                sp = (sx * (Cx + rs * math.cos(ps)), Cz + rs * math.sin(ps))
+                stops.append(self.cyl(0.125, (sp[0], pl['crank'][0], sp[1]), (sp[0], pl['support'][1], sp[1])))
+        bracket = self.U(bracket, support, bearing, guide, pulley, *(standoffs + stops))
+        parts['Slider' + sfx] = slider
+        ytop = self.sec.hit(ydm, 0.0, r_hi, 0.0, 1.0)[1]
+        # close cable: from the slider top up its casing; open cable: fixed runs (down the 'ret' plane to the
+        # pulley, and from the pulley up to the slider's lowest position) - it slides along itself
+        wire = self.cyl(0.05, (0.0, ydm, r_hi), (0.0, ydm, ytop - 0.7))
+        opn = self.U(self.cyl(0.05, (0.0, yrt, zp), (0.0, yrt, ytop - 0.7)),
+                     self.cyl(0.05, (0.0, ydm, zp), (0.0, ydm, sw_lo - 0.02)))
+        cas = []
+        for yy in (ydm, yrt):
+            cas_end = (0.0, yy - 6.0 * d, ytop + 2.5)
+            cas.append(self.U(self.cyl(0.16, (0.0, yy, sw_hi + 0.5), (0.0, yy, ytop - 0.6)),
+                              self.cyl(0.16, (0.0, yy, ytop - 0.6), cas_end)))
+            holes.append(self.cyl(0.3, (0.0, yy, ytop - 0.6), cas_end))
+        if sw_hi + 0.5 > ytop - 1.0:
+            raise RuntimeError('no room above the slider for the cable casings; shorten the travel (pinion_r)')
+        parts['CableWire' + sfx] = wire
+        parts['CableCasing' + sfx] = cas[0]
+        parts['CableOpen' + sfx] = opn
+        parts['CasingOpen' + sfx] = cas[1]
+        return bracket
 
     # ---------- pose (model space) ----------
     def pose_one(self, name, shape, th_deg, sol=None):
