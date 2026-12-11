@@ -41,8 +41,8 @@ FreeCAD or CadQuery) and assume the working folders they were run from; adjust p
 ## History
 
 One commit per iteration, dated when it happened. Tags: `bede-v1` … `bede-v3`, `pr-v01` …
-`pr-v08`, matching the folders the macros were downloaded to; `demo-vNN` for the printed demo. (Earlier text: matching the folders the macros were downloaded to. A commit marked `[regenerated]`
-was rebuilt from a saved library rather than from the file that was run. See
+`pr-v08`, matching the folders the macros were downloaded to, and `demo-vNN` for the printed demo.
+A commit marked `[regenerated]` was rebuilt from a saved library rather than from the file that was run. See
 `docs/design-log.md` for the story of each step.
 
 Not in the repo: the FreeCAD `.FCStd` session files (large, and every macro rebuilds its model),
