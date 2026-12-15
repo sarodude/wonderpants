@@ -1,0 +1,41 @@
+{
+ "clamshell": {
+  "split_line": {
+   "real": 0.012,
+   "modelled": 0.06,
+   "z": 0.25
+  },
+  "keel": {
+   "real": 0.06,
+   "modelled": 0.06
+  },
+  "depth": 0.11,
+  "valid": true,
+  "volume_removed_in3": 1.848
+ },
+ "foreaft": {
+  "rings": {
+   "y": [
+    5.0,
+    -5.0
+   ],
+   "width": 0.125
+  },
+  "side_seams": {
+   "z": -2.75,
+   "width": 0.125
+  },
+  "tray_seam": {
+   "width": 0.2
+  },
+  "depth": 0.11,
+  "valid": true,
+  "volume_removed_in3": 1.475
+ },
+ "triangles": {
+  "smooth": 57260,
+  "clamshell": 81442,
+  "foreaft": 43566,
+  "marker": 6054
+ }
+}

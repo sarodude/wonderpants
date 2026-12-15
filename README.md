@@ -19,6 +19,7 @@ designed to fail open.
 | `fairing-parallel/` | Parallel-link clamshell with a yoke drive; superseded |
 | `fairing-locks/` | Parallel-link clamshell with over-centre locks at both bulkheads: the current design |
 | `fairing-foreaft/` | Parallel study: fixed centre band, nose and tail open fore and aft on parallel links beside the tire; concept with checks, no macro yet |
+| `cfd/seams/` | CFD of both designs with their parting lines modelled as grooves |
 | `cfd/` | OpenFOAM case template, STL, post-processing and vent model |
 | `demo/` | Printed 1:4 hand-held demo, generated from the real design (gears, knob, M2/M3 screws); STLs in `demo/stl/` |
 | `docs/` | Design log, loads and sizing, CFD summary, parts list |
