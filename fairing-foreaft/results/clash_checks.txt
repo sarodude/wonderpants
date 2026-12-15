@@ -1,0 +1,7 @@
+t   -8.0  clear  (555s)
+t   30.0  clear  (162s)
+t   70.0  clear  (308s)
+t   90.0  clear  (254s)
+t  110.0  clear  (90s)
+t  140.0  clear  (42s)
+t  188.0  clear  (46s)

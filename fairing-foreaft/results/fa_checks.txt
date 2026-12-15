@@ -1,0 +1,51 @@
+N: r 1.236 c 3.411 arm offset 301.8 deg, eps 0.50 deg, closed stop -25.02 deg, open stop 84.32 deg, folded at closed
+T: r 1.237 c 3.411 arm offset 301.9 deg, eps 0.55 deg, closed stop -25.00 deg, open stop 84.53 deg, folded at closed
+A1 (3.408, 2.944) A2 (4.707, 3.694) B1 (0.45, -3.4) B2 (1.749, -2.65) O (0.0, 3.805)
+open: nose moves 9.93 fwd 5.65 up; tail 9.93 aft 5.68 up
+
+Nose path (crank t, move dy dz, tire gap, gap to centre edge):
+  t   -8.0  dy   0.00 dz -0.00  tire  0.22  centre -
+  t   12.0  dy   0.09 dz -0.04  tire  0.27  centre -
+  t   32.0  dy   1.02 dz -0.38  tire  0.72  centre -
+  t   52.0  dy   2.65 dz -0.65  tire  1.36  centre -
+  t   72.0  dy   4.56 dz -0.47  tire  2.02  centre -
+  t   92.0  dy   6.43 dz  0.26  tire  2.56  centre -
+  t  112.0  dy   8.01 dz  1.50  tire  2.94  centre -
+  t  132.0  dy   9.13 dz  3.04  tire  3.00  centre -
+  t  152.0  dy   9.74 dz  4.59  tire  3.00  centre -
+  t  172.0  dy   9.93 dz  5.67  tire  3.00  centre -
+  t  188.0  dy   9.93 dz  5.65  tire  3.00  centre -
+  min tire gap 0.19 at t 0; never passes over or under the centre wall (gap check: no overlap)
+
+Tail path (crank t, move dy dz, tire gap, gap to centre edge):
+  t   -8.0  dy  -0.00 dz -0.00  tire  0.26  centre -
+  t   12.0  dy  -0.05 dz -0.02  tire  0.28  centre -
+  t   32.0  dy  -0.63 dz -0.26  tire  0.55  centre -
+  t   52.0  dy  -1.54 dz -0.51  tire  0.94  centre -
+  t   72.0  dy  -2.77 dz -0.65  tire  1.42  centre -
+  t   92.0  dy  -4.35 dz -0.52  tire  1.96  centre -
+  t  112.0  dy  -6.26 dz  0.17  tire  2.52  centre -
+  t  132.0  dy  -8.23 dz  1.74  tire  2.99  centre -
+  t  152.0  dy  -9.57 dz  4.04  tire  3.00  centre -
+  t  172.0  dy  -9.92 dz  5.66  tire  3.00  centre -
+  t  188.0  dy  -9.93 dz  5.68  tire  3.00  centre -
+  min tire gap 0.23 at t 0; never passes over or under the centre wall (gap check: no overlap)
+Nose starts to rise at crank 88 deg; by then the rear edge of its tray is 1.24 in clear of the end of the centre
+Tail starts to rise at crank 110 deg; by then the rear edge of its tray is 1.22 in clear of the end of the centre
+
+Tray-to-tray seam under the tire: nominal 0.20 in, smallest during travel 0.086 in
+Nose/centre seam: nominal 0.125, smallest 0.072; tail/centre seam smallest 0.064
+
+Open ground clearance (lowest moving point above the ground line; contact under the axle):
+  inflated, level                                         nose 5.31 in (at y 10.0), tail 5.33 in (at y -10.0); centre edge 4.25 in
+  flat tire (ground ASSUMED at rim + 0.5 = -3.00), level  nose 1.31 in (at y 10.0), tail 1.33 in (at y -10.0); centre edge 0.25 in
+  inflated, nose down 10 deg                              nose 3.32 in (at y 13.1), tail 7.10 in (at y -10.0); centre edge 3.37 in
+  inflated, tail down 12 deg                              nose 7.44 in (at y 10.0), tail 2.11 in (at y -19.7); centre edge 3.19 in
+  flat, nose down 5 deg                                   nose 0.43 in (at y 10.0), tail 2.20 in (at y -10.0); centre edge -0.19 in
+  flat, tail down 12 deg                                  nose 3.44 in (at y 10.0), tail -1.89 in (at y -19.7); centre edge -0.81 in
+
+Closed: pant bottom -0.36 in below the tire bottom (fully enclosed); centre bottom edge 0.25 in above the axle-to-ground line with a flat (-3.00)
+  nose: frontal 126 in2; Cd 1.2 at 120 KIAS -> 51 lbf aft
+  nose: frontal 126 in2; Cd 2.0 at 120 KIAS -> 85 lbf aft
+  tail: frontal 142 in2; Cd 1.2 at 120 KIAS -> 58 lbf aft
+  tail: frontal 142 in2; Cd 2.0 at 120 KIAS -> 96 lbf aft

@@ -247,3 +247,32 @@ Decisions made with the user on 2026-12-11:
   length (the code assumed the links lie forward of the bracket). They now run through the bracket
   plate and both link plates. Only `Bracket_R` and `Bracket_T` changed; clash checks at crank 0,
   40, 105, 180, 200 and 209.5° are clear.
+
+## Fore/aft opening study (fairing-foreaft, 2026-12-14)
+
+A parallel concept, asked for as "one more big swing": open the pant fore and aft around a fixed
+centre section, with the centre's bottom near the bottom of the wheel to handle flats, and the
+mechanism beside the tire so a failure is less likely to put hardware into the tire. `fairing-locks`
+is untouched.
+
+- Fixed centre band y −5 … +5, bottom edge at z −2.75 (rim + 0.25, ASSUMED). The nose and the tail
+  each carry half of the under-tire tray; the trays meet under the axle.
+- Each of nose and tail hangs on two parallel 7 in links per side, pendulum style, from a side
+  plate on the axle (outboard) or torque plate (inboard). Closed 25° aft of vertical: the part
+  moves out and slightly down until its tray is clear of the centre (about 1.2 in clear), then up.
+  Open: 9.9 in out, 5.7 in up.
+- First scans (link 6–8 in, preset −15 … −30°, centre half-length 3.5–5.5 in) showed the tail is
+  the tighter one: with too little preset its tray would rise under the centre's edge.
+- One crank per side on the axle centreline drives both nose and tail: two crank pins, each a
+  crank-rocker with its folded dead centre at closed and extended at open. Both pass dead centre
+  at the same crank angles, so one crank locks both, closed and open (8° past; 196° total).
+- A first layout put the nose rocker arm across the second nose link; switching both linkages to
+  folded-at-closed fixed it. Then the inboard nose coupler grazed the gear leg mid-travel; raising
+  all pivots 0.3 in cleared it.
+- Going over the dead centre pushes the parts 0.06 in toward the centre, so seams are 1/8 in
+  (0.2 in for the tray seam under the tire).
+- Checks: all part pairs clear at 7 positions; tire gap ≥ 0.19 in; open ground clearance 5.3 in
+  (1.3 in with a flat, level). Flat-plate loads at 120 KIAS: links up to 640 lbf, so links must be
+  tubes or spaced plates, not 1/4 in G-10 bars.
+- Open questions: nose needs an open spring to fail open; three transverse seams (aero untested);
+  62.6 in long when open; taildragger tail-down attitude with a flat puts the tail on the ground.
