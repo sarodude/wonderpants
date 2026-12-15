@@ -1,7 +1,14 @@
-t   -8.0  clear  (555s)
-t   30.0  clear  (162s)
-t   70.0  clear  (308s)
-t   90.0  clear  (254s)
-t  110.0  clear  (90s)
-t  140.0  clear  (42s)
-t  188.0  clear  (46s)
+# solid clash checks, fa-v02 geometry (all part pairs), crank angle in deg
+t   -8.0  clear  (1246s)
+t   16.0  clear  (1214s)
+t   60.0  clear  (696s)
+t  140.0  clear  (470s)
+t  188.0  clear  (424s)
+t    0.0  [('NoseEar_L', 'TailLand', 0.0098), ('NoseEar_R', 'TailLand', 0.0098), ('NoseLink1_L', 'SidePlate_L', 0.0004, 'bumper'), ('NoseLink1_R', 'SidePlate_R', 0.0004, 'bumper'), ('SidePlate_L', 'TailLink1_L', 0.0005, 'bumper'), ('SidePlate_R', 'TailLink1_R', 0.0005, 'bumper')]  (1272s)
+t   28.0  clear  (823s)
+t  100.0  clear  (483s)
+# after the last ear change: ears, lands, links and shells only (chk_ears.py)
+t -8.0 clear
+t 0.0 clear
+t 8.0 clear
+t 16.0 clear

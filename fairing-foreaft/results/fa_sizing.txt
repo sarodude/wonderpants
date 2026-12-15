@@ -1,0 +1,25 @@
+Ultimate = 1.5 x limit; limit = flat plate (Cd 2.0) on the open nose/tail at 120 KIAS, +-0.5 of it vertical.
+
+Nose (per side, ultimate): link axial 646 lbf, link 1 pin 640 lbf, coupler 612 lbf, crank 411 in-lbf
+  link pair on its core: 3.4 ksi axial; buckling (out of plane) 3305 lbf as one section -> margin 4.1; plate ends alone 2259 lbf
+    (with only a mid-length spacer the plates would buckle on their own at about 472 lbf: not enough)
+  5/16 in pins: link plate bearing 8.3 ksi (1/8 in, each plate half the load); ear bearing 11.0 ksi (3/16 in); pin double shear 4.2 ksi
+  upper pins: bending 18 ksi with the outer strap (78 ksi cantilevered from the side plate without it)
+  coupler 1/4 x 1/2 G-10: 4.9 ksi; buckling (weak axis, pinned) 1326 lbf; bearing 7.8 ksi
+
+Tail (per side, ultimate): link axial 951 lbf, link 1 pin 940 lbf, coupler 699 lbf, crank 558 in-lbf
+  link pair on its core: 5.1 ksi axial; buckling (out of plane) 3305 lbf as one section -> margin 2.5; plate ends alone 2259 lbf
+    (with only a mid-length spacer the plates would buckle on their own at about 472 lbf: not enough)
+  5/16 in pins: link plate bearing 12.2 ksi (1/8 in, each plate half the load); ear bearing 16.2 ksi (3/16 in); pin double shear 6.2 ksi
+  upper pins: bending 27 ksi with the outer strap (115 ksi cantilevered from the side plate without it)
+  coupler 1/4 x 1/2 G-10: 5.6 ksi; buckling (weak axis, pinned) 1326 lbf; bearing 8.9 ksi
+
+Crank per side carries nose + tail: up to about 969 in-lbf ultimate if both peak together (they do not quite).
+1/2 in crank shaft in torsion at that torque: 39 ksi.
+
+Nose open spring (fail open), at 70 KIAS, Cd 1.0 on 126 in2, nose about 3 lb (ASSUMED):
+  link at  -25 deg:   42 in-lbf per side to keep it moving open
+  link at    0 deg:   51 in-lbf per side to keep it moving open
+  link at   30 deg:   49 in-lbf per side to keep it moving open
+  link at   60 deg:   34 in-lbf per side to keep it moving open
+  link at   84 deg:   16 in-lbf per side to keep it moving open

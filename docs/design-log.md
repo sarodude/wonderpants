@@ -276,3 +276,21 @@ is untouched.
   tubes or spaced plates, not 1/4 in G-10 bars.
 - Open questions: nose needs an open spring to fail open; three transverse seams (aero untested);
   62.6 in long when open; taildragger tail-down attitude with a flat puts the tail on the ground.
+
+## Fore/aft steps toward reality, and CFD with the parting lines (fa-v02, 2026-12-15)
+
+- The aircraft is a Rutan-style canard: tricycle, parks kneeling on the nose. The ground checks now
+  use the builders' rules: 1.5–2 in under the front of the pant kneeling (10° ASSUMED), off the
+  ground with a flat, and 12° rotation on rollout (Long-EZ manual). Open fore/aft pant: 3.3 in
+  kneeling, 1.3 in flat, 2.1 in at 12°.
+- Links became pairs of 1/8 in G-10 plates on a bonded full-length core (a mid spacer alone left
+  each plate buckling at about 470 lbf); ears are 3/16 in plates between the link plates (double
+  shear, edge distance 2d) with webs shaped from the links' swept region; straps carry the outer
+  ends of the upper pins (115 → 27 ksi bending, tail, ultimate); crank stop pins and lug; compliant
+  rocker bumpers; joggle lands behind every seam. Lower pivots moved to y 0.75 for the ears.
+- Clash fixes on the way: ear hull across link 1's core, ring and side lands overlapping at the
+  corners, the closed bumper sitting in link 1's rocker-arm sweep, and the ear web against the
+  tray land during the over-centre hump.
+- CFD with the parting lines as grooves (`cfd/seams/`), same mesh for all, 150 KIAS: smooth Cd
+  0.0396, clamshell seams 0.0395 (no measurable change), fore/aft seams 0.0424 (+7%, two thirds of
+  it the 0.2 in tray seam under the tire). Open grooves, no seals: an upper bound for the seams.

@@ -14,7 +14,8 @@ COL = {'Centre': (0.80, 0.80, 0.84), 'Nose': (0.95, 0.62, 0.25), 'Tail': (0.35, 
        'Wheel': (0.20, 0.20, 0.22), 'Axle': (0.55, 0.55, 0.55), 'Strut': (0.45, 0.45, 0.50),
        'SidePlate': (0.55, 0.75, 0.45), 'Crank': (0.85, 0.25, 0.25), 'NoseLink': (0.95, 0.80, 0.20),
        'TailLink': (0.30, 0.80, 0.80), 'NoseEar': (0.85, 0.50, 0.20), 'TailEar': (0.25, 0.50, 0.80),
-       'NoseCoupler': (0.60, 0.30, 0.70), 'TailCoupler': (0.60, 0.30, 0.70)}
+       'NoseCoupler': (0.60, 0.30, 0.70), 'TailCoupler': (0.60, 0.30, 0.70),
+       'NoseLand': (0.95, 0.62, 0.25), 'TailLand': (0.35, 0.62, 0.90), 'CentreLand': (0.80, 0.80, 0.84)}
 def col(n):
     for k in sorted(COL, key=len, reverse=True):
         if n.startswith(k):
@@ -24,7 +25,7 @@ def tris(shape, tol=0.03):
     v, t = shape.tessellate(tol, 0.2)
     v = np.array([(p.x, p.y, p.z) for p in v])
     return v[np.array(t)] if len(t) else np.zeros((0, 3, 3))
-SHELLS = ('Centre', 'Nose', 'Tail')
+SHELLS = ('Centre', 'Nose', 'Tail', 'NoseLand', 'TailLand', 'CentreLand')
 base = {n: tris(s, 0.05 if n in SHELLS or n == 'Wheel' else 0.02) for n, s in parts.items()}
 def cutaway(T, xmax):
     c = T.mean(axis=1)
@@ -93,7 +94,7 @@ def frame(t, path, label):
          'From outboard (right side), outboard skin cut away\nblack = ground, red dashed = ground with a flat (ASSUMED rim + 0.5 in)', ortho=True, zoom=1.25)
     a3 = fig.add_axes([0.0, 0.0, 1.0, 0.47], projection='3d')
     draw(a3, pose(base_cut, t), 0, 0, ((-6, 6), (-15, 15), (-7.5, 9)),
-         'Mechanism close-up from outboard: side plate (green) on the axle, crank (red) on the drum shaft, couplers (purple), nose links (yellow), tail links (teal)', ortho=True, zoom=1.35)
+         'Mechanism close-up from outboard: side plate + pin straps (green) on the axle, crank (red), couplers (purple), nose link pairs (yellow), tail link pairs (teal)', ortho=True, zoom=1.35)
     dN, dT = m.move('N', t), m.move('T', t)
     fig.suptitle('%s   crank %.0f deg   nose %.1f in fwd %.1f in up   tail %.1f in aft %.1f in up'
                  % (label, t - m.t_closed(), dN[0], dN[1], -dT[0], dT[1]), fontsize=14, y=0.985)

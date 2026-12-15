@@ -33,130 +33,175 @@ loft, the tire and gear leg, and the CAD kernels.
 - **The side plates are fixed.** The outboard plate bolts to the axle; the inboard plate bolts to
   the brake torque plate. Each carries the four link pivots and the crank bearing.
 
-| Part | Where | Notes |
+| Part | Where (x, outboard side; inboard mirrored) | Notes |
 |---|---|---|
 | Centre | y −5 … +5, above z −2.75 | fixed; gear leg passes through it |
-| Nose | y > 5, plus tray y 0.1 … 5 below z −2.75 | moves 9.93 in fwd, 5.65 in up |
+| Nose | y > 5, plus tray y 0.1 … 5 below z −2.75 | moves 9.92 in fwd, 5.66 in up |
 | Tail | y < −5, plus tray y −5 … −0.1 below z −2.75 | moves 9.93 in aft, 5.68 in up |
-| SidePlate_R / _L | x ±2.85 … 3.10 | four link pivots, crank bearing |
-| Links (8) | x ±3.20 … 3.45 | 7.0 in, closed at −25°, open at about +84° from straight down |
-| Ears (4) | on the trays, beside the tire | lower link pivots; bonded to the tray wall below the centre's edge |
-| Crank_R / _L | x ±3.55 … 3.80, with drum at ±3.15 … 3.50 | two pins, r = 1.24 in |
-| Couplers (4) | nose x ±3.85 … 4.10, tail x ±4.15 … 4.40 | 3.41 in |
+| SidePlate_R / _L | 2.85 … 3.10 | 1/4 in; link pivots, crank bearing, crank stop pins, rocker bumpers |
+| Pin straps | 3.70 … 3.82 | carry the outer ends of the upper link pins, on a standoff to the side plate |
+| Links (8) | plates 3.15 … 3.275 and 3.525 … 3.65 | each a pair of 1/8 in G-10 plates on a bonded 1/4 in core strip; 7.0 in; −25° closed, about +84° open |
+| Ears (4) | 3/16 in plate 3.30 … 3.50 between the link plates, web out to the tray wall | lower pins in double shear; web stays out of the links' sweep |
+| Crank_R / _L | arms 3.70 … 3.95; drum 3.15 … 3.38; stop lug 3.40 … 3.50 | two pins, r = 1.24 in |
+| Couplers (4) | nose 4.00 … 4.25, tail 4.30 … 4.55 | 3.71 in |
+| Lands | behind every seam | joggle lands that back the seams and carry the seals (see below) |
 
 All figures are in inches. Coordinates: origin at the axle, +x is aircraft right (outboard on this
 right-hand pant), +y is forward, +z is up.
 
+## Steps toward reality (fa-v02)
+
+- **Links.** Each link is now a pair of 1/8 in G-10 plates bonded to a full-length 1/4 in core
+  strip. On its own a 1/4 in bar buckles at about 470 lbf.
+  - The core strip stops 0.9 in short of the lower pivot and 0.55 in short of the upper one.
+  - With only a mid-length spacer, the plates would each buckle at about 470 lbf. The full-length
+    core lets the pair act as one section.
+- **Ears.** A 3/16 in plate sits between the link plates, so the lower pins are in double shear.
+  - Edge distance is 2 pin diameters.
+  - A web joins the ear to the tray wall. The web's outline is the region the links never sweep
+    through, relative to the tray, worked out from the motion.
+- **Upper pins.** A strap carries the outer end of each upper pin, on a standoff from the side
+  plate.
+  - Without it, the pins would be cantilevered from the side plate. At ultimate that is 78 ksi of
+    bending (nose) and 115 ksi (tail). With the strap it is 18 and 27 ksi.
+- **Stops.**
+  - **Crank:** pins on the side plate hit a lug on the crank at both ends of its travel. These are
+    hard stops, 8° past the dead centres.
+  - **Rocker bumpers:** compliant pads on the side plate.
+    - Closed: on link 1, 3 in down the link, clear of its rocker arm.
+    - Open: on link 2, near its pivot.
+    - Going over centre squeezes the closed pad by about 0.01 in.
+- **Joggle lands behind every seam.** They back the seam (the groove depth in the CFD) and carry the
+  seal.
+  - The nose and tail lands reach under the centre's ends. They move away first, and keep 0.06 in
+    clear of the centre's skin.
+  - The centre's bottom edges carry lands that hang down inside the trays.
+  - The tail tray carries the land under the tray seam: the nose drops faster than the tail at the
+    start of the travel, so that is the side that separates.
+- **Pivot positions.** The lower pivots moved 0.3 in further from the axle (y 0.75), to give the
+  nose and tail ears their edge distance without touching each other. The motion of the shells is
+  unchanged.
+
 ## Checks (`results/`)
 
-- **Solid clash check:** every part pair is clear at crank −8, 30, 70, 90, 110, 140 and 188
-  (`src/chk.py`, CadQuery).
-  - An earlier layout had the inboard nose coupler touching the gear leg at mid-travel. Raising
-    all pivots by 0.3 in cleared it.
-- **Tire:** the gap between shell and tire is at least 0.19 in along the whole path; it is 0.22
-  closed.
-- **Centre edges:** each tray clears the end of the centre by about 1.2 in before it starts to rise.
-  So nothing slides along the centre's wall.
-- **Seams:** going over the dead centre pushes the nose and tail about 0.06 in toward the centre,
-  so the seams are wider than in `fairing-locks`:
-  - nose-to-centre and tail-to-centre seams are 1/8 in nominal (smallest 0.064 in during travel);
-  - the tray seam under the tire is 0.2 in nominal (smallest 0.086 in during travel).
+- **Solid clash check, all parts:** clear at crank −8, 16, 28, 60, 100, 140 and 188.
+- **Ears, lands, links and shells only, after the last ear change:** clear at −8, 0, 8 and 16.
+- **Bumpers:** at 0 (the over-centre hump), the only contacts are the rocker bumpers being
+  squeezed, as intended.
+- **Tire:** the gap between shell and tire is at least 0.19 in along the whole path.
+- **Centre edges:** each tray is about 1.2 in past the end of the centre before it starts to rise.
+- **Seams** (nominal, then smallest during the over-centre hump):
+  - nose and tail to centre: 1/8 in, 0.06 in smallest;
+  - tray seam: 0.2 in, 0.08 in smallest.
 
-**Open ground clearance**, measured from the lowest moving part. The contact point is under the
-axle.
+**Ground clearance open: Rutan-style canard.** The aircraft is tricycle and parks kneeling on its
+nose. The builders' rules of thumb are:
+- 1.5–2 in under the front of the pant when parked nose-down;
+- the pant stays off the ground with a flat;
+- the Long-EZ manual limits rotation on the rollout to 12°.
+
+The kneeling angle is not known; it is ASSUMED to be 10°.
 
 | Case | Nose | Tail | Centre edge |
 |---|---|---|---|
 | inflated, level | 5.3 | 5.3 | 4.25 |
-| flat tire, level (ground at −3.0, ASSUMED) | 1.3 | 1.3 | 0.25 |
-| inflated, nose down 10° | 3.3 | 7.1 | 3.4 |
-| inflated, tail down 12° | 7.4 | 2.1 | 3.2 |
-| flat, nose down 5° | 0.4 | 2.2 | −0.2 |
-| flat, tail down 12° | 3.4 | **−1.9** | **−0.8** |
+| flat tire, level (ground ASSUMED at rim + 0.5) | 1.3 | 1.3 | 0.25 |
+| **parked kneeling, 10° nose down** (want 1.5–2) | **3.3** | 7.1 | 3.4 |
+| flat tire and kneeling 10° | −0.7 | 3.1 | −0.6 |
+| rollout, 12° nose up | 7.4 | 2.1 | 3.2 |
+| flat tire and 12° nose up | 3.4 | −1.9 | −0.8 |
+
+- The design meets all three rules: 3.3 in kneeling, 1.3 in with a flat, 2.1 in at full rotation.
+- A flat combined with kneeling or full rotation puts the centre itself on the ground, with any
+  fixed centre at rim level.
 
 **Closed**, the pant bottom is 0.36 in below the tire, so the tire is fully enclosed (same fairing
 and clearances as `fairing-locks`).
 
-## Loads (rough, `results/fa_loads.txt`)
+## Loads and sizing (`results/fa_loads.txt`, `results/fa_sizing.txt`)
 
 **Load case.**
 - Open at 120 KIAS, using flat-plate drag (Cd 2.0) on each part's frontal area:
   - nose: 126 in², 85 lbf;
   - tail: 142 in², 96 lbf.
 - Plus or minus half of that drag vertically.
-- The load is applied at the part's centroid, and the same load is used at every point of the
-  travel. So the mid-travel numbers are conservative.
+- The load is applied at the part's centroid, and the same load is used along the whole travel.
+- Ultimate is 1.5 × that.
 
-**Results, per side:**
+**Ultimate loads, per side:**
 
 | | Nose | Tail |
 |---|---|---|
-| link axial | 440 lbf | 640 lbf |
-| pin load | 440 lbf | 640 lbf |
-| coupler | 415 lbf | 470 lbf |
-| crank torque, mid-travel | 270 in-lbf | 380 in-lbf |
+| link axial | 650 lbf | 950 lbf |
+| coupler | 610 lbf | 700 lbf |
+| crank torque | 410 in-lbf | 560 in-lbf |
 
-- Both nose and tail sit on the same crank, so the worst case for one side is roughly 650 in-lbf.
-  That is about 870 lbf on a cable at a 0.75 in drum radius, the same order as `fairing-locks`.
-- When open, the links lie almost horizontal. Drag then goes into the links along their length and
-  barely loads the crank (under 50 in-lbf).
-- **The links need to be more than a 1/4 in G-10 bar.** A 1/4 × 3/4 in bar of 7 in buckles (weak
-  axis, pinned ends) at about 470 lbf. Use a tube (aluminium or a glass/aramid wrap) with clevis
-  ends, or two plates spaced apart.
-- Minimum transmission angle is 32°, near each closed/open end of the travel.
+**Stresses and margins at ultimate:**
+
+| Part | Result |
+|---|---|
+| Link pair, axial | 3.4–5.1 ksi |
+| Link pair, buckling | 3,300 lbf (margin 2.5) |
+| Pin bearing, link plates | 8.4–12.3 ksi |
+| Pin bearing, ears | 11–16 ksi |
+| Pins, double shear | 4–6 ksi |
+| Upper pins, bending (with straps) | 18–27 ksi |
+| Couplers, 1/4 × 1/2 G-10 | 5–6 ksi, buckling 1,300 lbf |
+| 1/2 in crank shaft, torsion | 39 ksi, if nose and tail peak together |
+
+- The G-10 values are typical figures (modulus 2.4 Msi), not checked against a data sheet.
+
+**Nose open spring (fail open).**
+- Estimate at 70 KIAS, Cd 1.0, with a nose of about 3 lb (ASSUMED): it needs about 50 in-lbf per
+  side early in the travel, falling to 16 in-lbf open.
+- That is a torsion spring at an upper pivot, or a small gas spring. It is not placed yet.
 
 ## How it fails (reasoning, not CFD)
 
-- **Closed, in flight.** Ram pressure on the nose pushes it aft, onto its closed stop. The tail is
-  held by its lock.
-- **Opening.** The nose moves forward into the wind, so the air resists opening it and helps close
-  it. The tail moves with the wind, so drag helps it open.
-- **Drive dead or released mid-travel.** The tail drifts open; the nose drifts closed.
-  - A closed nose leaves its tray under the front half of the contact patch.
-  - So the nose needs an opening bias: a gas spring or a torsion spring on a link.
-  - Rough size: about 50 in-lbf per side at 70 KIAS, assuming Cd about 1. Not yet checked.
+- **Closed, in flight.** Ram pressure on the nose pushes it aft, onto its closed bumper. Opening
+  loads drive the crank against its hard stop past dead centre, so the lock holds.
+- **Opening.** The air resists the nose opening and helps the tail open.
+- **Drive dead or released mid-travel.** The tail drifts open and the nose drifts closed, so the
+  nose needs the open spring.
   - The "pull in event of clusterfuck" release would pull the coupler pins. The tail then opens on
     drag and the nose on its spring.
-- **Landing on a closed pant.** The tire lands on two bare composite trays that meet at the
-  transverse seam. There is no hardware under the tire: the ears, links and pivots are beside the
-  tire (|x| > 2.85 in), which was the point of this layout.
+- **Landing on a closed pant.** The tire lands on bare composite trays. The ears, links and pivots
+  are beside the tire (|x| > 2.85 in).
 
 ## Against the side-opening clamshell (`fairing-locks`)
 
 **Better**
 - No hardware under or across the tire.
-- More open ground clearance: 5.3 in, against 2.7 in for the clamshell's open shells. There is
-  still 1.3 in with a flat in a level attitude.
+- More open ground clearance: 5.3 in, against 2.7 in. It meets the canard kneeling and flat-tire
+  rules.
 - One crank per side locks both ends.
-- Lots of drag when open (welcome on approach).
 
 **Worse**
-- Three transverse seams cross the airflow:
-  - nose-to-centre and tail-to-centre, all the way round;
-  - one under the tire.
-  - Lap each seam downstream (nose lip outside the centre, centre lip outside the tail) and seal
-    with lip seals. Closed CFD with the seams has not been run.
-- Open, the pant is 62.6 in long, and the top of the tail is 13.3 in above the axle. Check the clearance to the gear leg fairing,
-  the flaps and the ground in a crab.
-- Big bluff bodies sit on 7 in links, so the links carry more load.
-- The nose does not fail open by itself.
-- The tail-down case with a flat puts the tail on the ground. Is the airplane a taildragger?
+- **The transverse seams cost drag.**
+  - The CFD with the parting lines modelled (`cfd/seams/`) gives +7% drag with open 1/8–0.2 in
+    grooves: 3.4 against 3.2 lbf at 150 KIAS.
+  - The clamshell's streamwise seams cost nothing measurable.
+  - Two thirds of the fore/aft penalty is the tray seam under the tire.
+  - Seals filling the gaps flush, and a narrower tray seam, should recover most of it. Not run yet.
+- Open, the pant is 62.6 in long, and the top of the tail is 13.3 in above the axle.
+- Bigger loads (bluff bodies on 7 in links), and the nose does not fail open by itself.
 
 ## Assumptions and open items
 
 - **Assumed:**
-  - "Lowest point of the wheel" is taken as the rim (2.5 in) plus 0.25 in (`z_cut`).
+  - "Lowest point of the wheel" is taken as the rim plus 0.25 in.
   - Flat-tire ground at rim + 0.5 in.
-  - Gear leg as in `fairing-locks`: 36.9° inboard lean, at the axle station.
-- **Brake caliper and torque plate are not modelled.** The inboard side plate, links and crank
-  must clear them.
+  - Kneeling angle 10°.
+  - Gear leg as in `fairing-locks`.
+  - Nose weight 3 lb.
+- **Brake caliper and torque plate are not modelled.**
 - **Not designed yet:**
-  - nose open spring;
-  - stops (compliant closed stops take up the 0.06 in hump);
+  - the nose spring's placement;
+  - the seal sections;
   - drum and cable routing;
-  - lip seals;
-  - flanges and ribs at the centre's ends;
-  - link tubes;
+  - ribs at the centre's ends;
+  - the ear webs as real parts (modelled as solid blocks, about 10 in³ each; in reality a
+    foam-cored glass box or a ribbed web);
   - a FreeCAD macro.
 
 ## Files
@@ -167,6 +212,7 @@ and clearances as `fairing-locks`).
   `results/fa_checks.txt`.
 - `src/fa_loads.py`: planar statics → `results/fa_loads.txt`.
 - `src/chk.py`: solid clash check (`python3 chk.py -8 30 70 …`) → `results/clash_checks.txt`.
+- `src/fa_sizing.py`: stresses at ultimate → `results/fa_sizing.txt`.
 - `src/render_fa.py`: GIF and stills. `src/export_step.py`: closed and open STEP assemblies in
   FreeCAD's frame (mm, nose toward −Y). They are about 24 MB each, so they are not in the repo.
 - `src/scan1.py`, `src/scan2.py`: the first parameter scans (link length, preset, centre length).

@@ -68,7 +68,7 @@ for n, nm in (('N', 'Nose'), ('T', 'Tail')):
         sel = (np.abs(Q[:, 1]) < yc - g / 2) & (Q[:, 2] > zc)
         wg1 = wall_gap(Q, sel)
         Cq = CE - np.array([0, dy, dz])
-        sel2 = (sg * Cq[:, 1] > yc) | ((sg * Cq[:, 1] > 0) & (Cq[:, 2] < zc))
+        sel2 = (sg * Cq[:, 1] > yc + g / 2) | ((sg * Cq[:, 1] > F['tray_gap'] / 2) & (Cq[:, 2] < zc - g / 2))
         wg2 = wall_gap(Cq, sel2)
         wg = min(wg1, wg2)
         if prev_dz is not None and prev_dz < 0 <= dz:
@@ -104,9 +104,16 @@ for n in 'NT':
     for k in ('B1', 'B2'):
         y, z = m.world_pts(n, to)[k]
         pts[n] = np.vstack([pts[n], [[3.5, y, z - 0.45]]])
-cases = [('inflated, level', -R, 0.0), ('flat tire (ground ASSUMED at rim + 0.5 = %.2f), level' % -(RIM + 0.5), -(RIM + 0.5), 0.0),
-         ('inflated, nose down 10 deg', -R, 10.0), ('inflated, tail down 12 deg', -R, -12.0),
-         ('flat, nose down 5 deg', -(RIM + 0.5), 5.0), ('flat, tail down 12 deg', -(RIM + 0.5), -12.0)]
+# Rutan-style canard (tricycle, parks kneeling on the nose). Builders' rules of thumb (one 2020 canard-aviators
+# thread, Long-EZ): 1.5-2 in under the front of the pant when parked nose-down; pant off the ground with a flat.
+# Long-EZ manual: no more than 12 deg nose-up rotation on rollout. Kneeling angle not known: 10 deg ASSUMED.
+KNEEL = 10.0
+cases = [('inflated, level', -R, 0.0),
+         ('flat tire (ground ASSUMED at rim + 0.5 = %.2f), level' % -(RIM + 0.5), -(RIM + 0.5), 0.0),
+         ('parked kneeling, nose down %.0f deg (want 1.5-2 in)' % KNEEL, -R, KNEEL),
+         ('flat tire and kneeling %.0f deg' % KNEEL, -(RIM + 0.5), KNEEL),
+         ('rollout, nose up 12 deg (Long-EZ limit)', -R, -12.0),
+         ('flat tire and nose up 12 deg', -(RIM + 0.5), -12.0)]
 fixed_low = zc
 for (lab, zg, pitch) in cases:
     worst = []
@@ -122,7 +129,7 @@ for (lab, zg, pitch) in cases:
 
 # closed: how far below the tire bottom does the pant sit
 out('\nClosed: pant bottom %.2f in below the tire bottom (fully enclosed); centre bottom edge %.2f in above the axle-to-ground line with a flat (%.2f)'
-    % (S.bottom_z(0.0) + R, zc + RIM + 0.5, -(RIM + 0.5)))
+    % (-(S.bottom_z(0.0) + R), zc + RIM + 0.5, -(RIM + 0.5)))
 
 # rough open loads at 120 KIAS
 q = 0.5 * 0.002377 * (120 * 1.6878) ** 2 / 144.0     # psi
