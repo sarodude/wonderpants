@@ -387,10 +387,12 @@ def _fa_build(self):
     pins0 = self.crank_pins(t0)
     W = {n: self.world_pts(n, t0) for n in ('N', 'T')}
     O = self.O
-    from shapely.geometry import LineString, Polygon as SPoly, box as sbox, Point
-    from shapely.ops import unary_union
+    if not hasattr(self, 'ear_profiles'):
+        self.ear_profiles = {}
 
     def sweep_rel(n, idx):
+        from shapely.geometry import LineString
+        from shapely.ops import unary_union
         """link idx (1/2) swept region in the ear's (closed) frame, buffered: link bar + arm"""
         polys = []
         T0, T1 = self.t_closed(), self.t_open()
@@ -428,6 +430,36 @@ def _fa_build(self):
     cl = B.U(land(t_sh, t_sh + lc + lt, box(-30, 30, -ycl, ycl, zc + g / 2, zc + g / 2 + lwid)),
              land(t_sh + lc, t_sh + lc + lt, box(-30, 30, -ycl, ycl, zc - lwid, zc + g / 2)))
     put('CentreLand', cl, ('fixed',))
+
+    def ear_profile(n, w):
+        """ear plate and web outlines (section y, z), from the links' swept region relative to the tray.
+        Needs shapely; the FreeCAD macro carries these precomputed."""
+        from shapely.geometry import box as sbox, Point
+        from shapely.ops import unary_union
+        sw = unary_union([sweep_rel(n, 1), sweep_rel(n, 2)])
+        hull = unary_union([Point(w[k_]).buffer(0.625, 32) for k_ in ('B1', 'B2')])     # edge distance 2 d
+        ys = sorted([w['B1'][0], w['B2'][0]])
+        ytl = F['tray_gap'] / 2 + lwid + 0.2           # clear of the tray land, also over the over-centre hump
+        if n == 'N':
+            yb0, yb1 = max(ys[0] - 1.2, ytl), min(ys[1] + 1.2, yc - 0.1)
+        else:
+            yb0, yb1 = max(ys[0] - 1.2, -yc + 0.1), min(ys[1] + 1.2, -ytl)
+        zt = zc - lwid - 0.05
+        zlow = min(w['B1'][1], w['B2'][1]) - 2.0
+        web = sbox(yb0, zlow, yb1, zt).difference(sw)
+        if web.geom_type != 'Polygon':
+            web = max(web.geoms, key=lambda q: q.area)
+        mweb = sbox(min(ys) - 0.4, zlow, max(ys) + 0.4, max(w['B1'][1], w['B2'][1])).difference(sw)
+        mid_prof = unary_union([hull, web, mweb])
+        if mid_prof.geom_type != 'Polygon':
+            parts_ = sorted(mid_prof.geoms, key=lambda q: -q.area)
+            mid_prof = [q for q in parts_ if q.intersects(web)]
+            assert all(Point(w[k_]).within(unary_union(mid_prof)) for k_ in ('B1', 'B2')), 'ear plate and web do not join'
+            mid_prof = unary_union(mid_prof)
+        assert mid_prof.geom_type == 'Polygon', 'ear plate and web do not join'
+        mid_prof = mid_prof.buffer(0)
+        r6 = lambda pts: [(round(a, 6), round(b, 6)) for a, b in pts]
+        return r6(list(mid_prof.exterior.coords)[:-1]), r6(list(web.exterior.coords)[:-1]), zt
 
     for sx, sfx in ((1, '_R'), (-1, '_L')):
         Xp, Xd, Xc = xr(F['x_plate'], sx), xr(F['x_drum'], sx), xr(F['x_crank'], sx)
@@ -510,35 +542,14 @@ def _fa_build(self):
             put(nm + 'Link1' + sfx, l1, ('link', n, 'A1', sx))
             put(nm + 'Link2' + sfx, l2, ('link', n, 'A2', sx))
             # ear: 3/16 in plate between the link plates, and a web (outside the links' sweep) out to the tray wall
-            sw = unary_union([sweep_rel(n, 1), sweep_rel(n, 2)])
-            hull = unary_union([Point(w[k_]).buffer(0.625, 32) for k_ in ('B1', 'B2')])     # edge distance 2 d
-            ys = sorted([w['B1'][0], w['B2'][0]])
-            ytl = F['tray_gap'] / 2 + lwid + 0.2           # clear of the tray land, also over the over-centre hump
-            if n == 'N':
-                yb0, yb1 = max(ys[0] - 1.2, ytl), min(ys[1] + 1.2, yc - 0.1)
-            else:
-                yb0, yb1 = max(ys[0] - 1.2, -yc + 0.1), min(ys[1] + 1.2, -ytl)
-            zt = zc - lwid - 0.05
-            zlow = min(w['B1'][1], w['B2'][1]) - 2.0
-            web = sbox(yb0, zlow, yb1, zt).difference(sw)
-            if web.geom_type != 'Polygon':
-                web = max(web.geoms, key=lambda q: q.area)
-            mweb = sbox(min(ys) - 0.4, zlow, max(ys) + 0.4, max(w['B1'][1], w['B2'][1])).difference(sw)
-            mid_prof = unary_union([hull, web, mweb])
-            if mid_prof.geom_type != 'Polygon':
-                parts_ = sorted(mid_prof.geoms, key=lambda q: -q.area)
-                mid_prof = [q for q in parts_ if q.intersects(web)]
-                assert all(Point(w[k_]).within(unary_union(mid_prof)) for k_ in ('B1', 'B2')), 'ear plate and web do not join'
-                mid_prof = unary_union(mid_prof)
-            assert mid_prof.geom_type == 'Polygon', 'ear plate and web do not join'
-            mid_prof = mid_prof.buffer(0)
-            mp = prism_yz(list(mid_prof.exterior.coords)[:-1], Xe)
-            wp_ = prism_yz(list(web.exterior.coords)[:-1], (Xe[0], 30) if sx > 0 else (-30, Xe[1]))
+            if n not in self.ear_profiles:
+                self.ear_profiles[n] = ear_profile(n, w)
+            mid_c, web_c, zt = self.ear_profiles[n]
+            mp = prism_yz(mid_c, Xe)
+            wp_ = prism_yz(web_c, (Xe[0], 30) if sx > 0 else (-30, Xe[1]))
             tray_reg = box(-30, 30, (F['tray_gap'] / 2) if n == 'N' else -yc - g / 2, (yc + g / 2) if n == 'N' else -F['tray_gap'] / 2, -40, zt)
             ear = B.U(mp, K.common(wp_, K.common(inner, tray_reg)), *[pin(w[k], Xall) for k in ('B1', 'B2')])
             put(nm + 'Ear' + sfx, ear, (n,))
-            self.ear_web_area = getattr(self, 'ear_web_area', {})
-            self.ear_web_area[nm + sfx] = round(web.area, 2)
     # holes in links/couplers are cut where pins pass; side plate pins pass link holes (cut above)
     self.parts, self.groups = parts, groups
     self._bar, self._holes, self._xr = bar, holes, xr
@@ -616,3 +627,41 @@ def clashes(K, shapes, tol=1e-4, skip=EXPECTED, soft=None):
             if v > tol:
                 out.append((a, b, round(v, 4)) if frozenset((a, b)) not in (soft or set()) else (a, b, round(v, 4), 'bumper'))
     return out
+
+
+# ---------------------------------------------------------------- rigid motion (for FreeCAD placements)
+def _rigid_motion(self, name, t):
+    """how part `name` (built at the closed position) moves at crank turn t:
+    rotate by `deg` about the model +x axis through (0, cy, cz), then translate by (0, dy, dz)"""
+    g = self.groups.get(name) if hasattr(self, 'groups') else None
+    if name.startswith(('NoseCoupler', 'TailCoupler')):
+        n = 'N' if name.startswith('Nose') else 'T'
+        t0 = self.t_closed()
+        P0, Q0 = self.crank_pins(t0)[n], self.world_pts(n, t0)['Q']
+        P1, Q1 = self.crank_pins(t)[n], self.world_pts(n, t)['Q']
+        deg = math.degrees(ang((Q1[0] - P1[0], Q1[1] - P1[1])) - ang((Q0[0] - P0[0], Q0[1] - P0[1])))
+        return deg, P0, (P1[0] - P0[0], P1[1] - P0[1])
+    if g is None or g[0] == 'fixed':
+        return 0.0, (0.0, 0.0), (0.0, 0.0)
+    if g[0] in ('N', 'T'):
+        return 0.0, (0.0, 0.0), self.move(g[0], t)
+    if g[0] == 'link':
+        n, piv = g[1], g[2]
+        da = math.degrees(self.link_angle(n, t) - self.sec_kin[n]['a_stop_closed'])
+        return (da if n == 'N' else -da), self.world_pts(n, t)[piv], (0.0, 0.0)
+    if g[0] == 'crank':
+        return self.sec_kin['N']['s_local'] * (t - self.t_closed()), self.O, (0.0, 0.0)
+    raise ValueError(name)
+
+
+def _fc_placement(self, App, name, t, IN=25.4):
+    """FreeCAD placement in the world frame of the macros (mm, nose toward -Y: model (x,y,z) -> (-x,-y,z) * 25.4)"""
+    deg, c, d = self.rigid_motion(name, t)
+    R = App.Rotation(App.Vector(-1, 0, 0), deg)          # model +x is world -x
+    cw = App.Vector(0, -c[0] * IN, c[1] * IN)
+    tw = App.Vector(0, -d[0] * IN, d[1] * IN)
+    return App.Placement(cw - R.multVec(cw) + tw, R)
+
+
+FAModel.rigid_motion = _rigid_motion
+FAModel.fc_placement = _fc_placement
