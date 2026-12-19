@@ -12,7 +12,7 @@ Bracket_F_plate_2,1,Print,12 x 12 x 3,Pad for the post: glue to the front bulkhe
 Bracket_F_ear_1,1,Print,14 x 12 x 3,
 Bracket_F_ear_2,1,Print,14 x 12 x 3,
 Bracket_F_post,1,Print,6 x 6 x 28,Glue between the pad and the cover
-Bracket_F_cover,1,Print,36 x 30 x 6,
+Bracket_F_cover,1,Print,36 x 30 x 6,Axle holes and bearing bosses: drill 3.0 mm
 Bracket_R_1,1,Print,14 x 12 x 3,
 Bracket_R_2,1,Print,14 x 12 x 3,
 Bracket_R_3,1,Print,45 x 16 x 3,
@@ -27,40 +27,38 @@ Axle16,1,Print,39 x 13 x 13,Wheel axle stub (glue the wheel on)
 Bulkhead17,1,Print,57 x 39 x 3,
 Bulkhead18,1,Print,60 x 44 x 3,
 BulkheadTail,1,Print,54 x 42 x 3,
-CouplerL,1,Print,15 x 11 x 3,
-CouplerR,1,Print,15 x 11 x 3,
-CrankL,1,Print,17 x 17 x 10,Supports under the gear rim
-CrankR,1,Print,17 x 17 x 10,Supports under the gear rim
-LinkIL_F_1,1,Print,12 x 25 x 3,
-LinkIL_F_2,1,Print,12 x 25 x 3,
-LinkIL_R_1,1,Print,12 x 25 x 3,
-LinkIL_R_2,1,Print,12 x 25 x 3,
-LinkIL_T_1,1,Print,12 x 25 x 3,
-LinkIL_T_2,1,Print,12 x 25 x 3,
-LinkIR_F_1,1,Print,12 x 25 x 3,
-LinkIR_F_2,1,Print,12 x 25 x 3,
-LinkIR_R_1,1,Print,12 x 25 x 3,
-LinkIR_R_2,1,Print,12 x 25 x 3,
-LinkIR_T_1,1,Print,12 x 25 x 3,
-LinkIR_T_2,1,Print,12 x 25 x 3,
-LinkTL_F_1,1,Print,12 x 25 x 3,
-LinkTL_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm
-LinkTL_R_1,1,Print,12 x 25 x 3,
-LinkTL_R_2,1,Print,12 x 25 x 3,
-LinkTL_T_1,1,Print,12 x 25 x 3,
-LinkTL_T_2,1,Print,12 x 25 x 3,
-LinkTR_F_1,1,Print,12 x 25 x 3,
-LinkTR_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm
-LinkTR_R_1,1,Print,12 x 25 x 3,
-LinkTR_R_2,1,Print,12 x 25 x 3,
-LinkTR_T_1,1,Print,12 x 25 x 3,
-LinkTR_T_2,1,Print,12 x 25 x 3,
+CouplerL,1,Print,15 x 11 x 3,Crank-pin hole: pin presses in. Rocker-pin hole: drill 2.0 mm
+CouplerR,1,Print,15 x 11 x 3,Crank-pin hole: pin presses in. Rocker-pin hole: drill 2.0 mm
+CrankL,1,Print,17 x 17 x 10,Supports under the gear rim. Crank-pin hole: drill 2.0 mm. Axle hole: the M3 screw taps it
+CrankR,1,Print,17 x 17 x 10,Supports under the gear rim. Crank-pin hole: drill 2.0 mm. Axle hole: the M3 screw taps it
+LinkIL_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIL_F_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIL_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIL_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIL_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIL_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIR_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIR_F_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIR_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIR_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIR_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkIR_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTL_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTL_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm. Pins press in
+LinkTL_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTL_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTL_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTL_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTR_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTR_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm. Pins press in
+LinkTR_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTR_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTR_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
+LinkTR_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
 Strut13,1,Print,60 x 8 x 76,Gear-leg stub: doubles as a handle
 Wheel15,1,Print,89 x 89 x 32,Mock tire
-M2 x 10 mm socket head cap screw,4,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
-M2 x 16 mm socket head cap screw,22,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
-M2 x 20 mm socket head cap screw,2,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
-M3 x 20 mm socket head cap screw,2,Buy,ISO 4762 / DIN 912,Steel; Amazon or McMaster
-M2 nylon-insert lock nut,28,Buy,DIN 985,
-M3 nylon-insert lock nut,2,Buy,DIN 985,
-M2 washers (optional),56,Buy,DIN 125,Only if a joint needs shimming
+2 mm dowel pin x 6 mm,4,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
+2 mm dowel pin x 10 mm,8,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
+2 mm dowel pin x 12 mm,14,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
+2 mm dowel pin x 16 mm,2,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
+M3 x 12 mm button-head screw,2,Buy,"ISO 7380 (a flanged button head, ISO 7380-2, is better still)",Crank axles: through the cover into the crank hub. A socket head (ISO 4762) also fits

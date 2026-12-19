@@ -8,8 +8,13 @@ What the demo changes (all in DEMO_PARAMS and DemoModel below):
     every part fits a 220 mm bed (the shells and the upper half are split once, at the axle station).
   - Minimum printable sizes: 3 mm plates, 1.6 mm shell wall, 0.4 mm gaps between layers, round-ended
     plates wide enough round their holes.
-  - Pins are bought fasteners: M2 screws for the pivots, M3 screws as the crank axles. Holes are cut 0.2 mm
-    oversize for M2 and M3 clearance.
+  - Pins are bought steel: a 2 mm dowel pin at every pivot, sitting inside the plate stack (the layers are only
+    0.4 mm apart, so there is no room for screw heads or nuts). Link pins are pressed into both plates of the
+    link, so each link is a clevis that traps the bracket ear or shell rib between its plates. The rocker pin is
+    pressed into the arm; the crank pin is pressed into the coupler and runs in the crank, so each coupler is
+    held between the arm at one end and the crank at the other. Screws only as the crank axles: an M3 x 12
+    from the front through the cover into each crank hub, head on the cover. No nuts.
+  - Hole sizes by job (HOLE_D, applied in export_stl.py): press fit, running fit, or tapping size.
   - GEARS instead of the band drive: the two cranks carry equal printed gears (17 teeth) meshing with each
     other, so the shells stay in step; a third, equal idler gear meshes with the right gear and carries a
     shaft out through the nose to a KNOB. Turning the knob about 210 degrees opens or closes the shells.
@@ -46,7 +51,12 @@ DEMO_PARAMS = dict(
     rear_drive=0.0, vent_area=0.0,
     tail_station_y=-10.3,             # thicker printed plates: tail station closer in, where the shell is wider
 )
-HOLE_CLEAR = full(0.2)                # diametral clearance on screw holes
+HOLE_CLEAR = full(0.2)                # diametral clearance on the idler shaft hole
+# drawn hole diameters (mm) by job, for the 2 mm pins / M2 screws and the M3 axle screws
+HOLE_D = {'press': {'M2': 2.0},                     # dowel into a link plate: prints a little under, press in
+          'slip': {'M2': 2.2, 'M3': 3.2},           # running fit: drill 2.0 / 3.0 mm, then work the pin in
+          'tap': {'M2': 1.7, 'M3': 2.6}}            # screw cuts its own thread in the crank
+AXLE_BOSS_R = full(2.5)               # bearing boss round each crank axle on the cover, in the peg layer
 GEAR_N = 17
 GEAR_BACKLASH = full(0.15)
 PEG_R, BOSS_R = full(1.2), full(1.6)
@@ -148,6 +158,9 @@ class DemoModel(L.Model):
                 ang = self.peg_angle(dd, sx) + sgn * off * (self.sdir if sx > 0 else -self.sdir)
                 bx, bz = cc[0] + rpeg * math.cos(ang), cc[1] + rpeg * math.sin(ang)
                 bracket = self.U(bracket, self.cyl(BOSS_R, (bx, pl['peg'][0], bz), (bx, pl['support'][1], bz)))
+            # bearing boss round the axle: doubles the axle's bearing length in the cover and limits the
+            # crank's end play (the gear hub runs 0.4 mm from it); stays inside the stop peg's path
+            bracket = self.U(bracket, K.cyl(AXLE_BOSS_R, (cc[0], pl['peg'][0], cc[1]), (cc[0], pl['support'][0] + 0.01, cc[1])))
         # idler gear on a shaft out through the nose to a knob
         ix, iz = self.idler_c
         ph = self._idler_phase()

@@ -18,21 +18,43 @@ pl = m.planes(m.y17f, 1.0)
 for n, (A, B) in m.coupler_points(0.0).items():
     parts[n] = m.coupler_shape(A, B, n)
 
-# screw holes: every logged pin / axle becomes a clearance hole through whatever it passed through
-holes = []
-for kind, x, z, y0, y1 in m.pin_log:
-    r = (P['pin_d'] if kind == 'M2' else P['shaft_d']) / 2 + D.HOLE_CLEAR / 2
-    holes.append(K.cyl(r, (x, y0 - 0.06, z), (x, y1 + 0.06, z)))
-hole_all = holes[0]
-for h in holes[1:]:
-    hole_all = K.fuse(hole_all, h)
+# holes: every logged pin / axle becomes a hole through whatever it passed through, sized by the job the hole
+# does in that part (D.HOLE_D). Link plates: press fit on every pin. Couplers: press fit on the crank pin,
+# running fit on the rocker pin. Cranks: running fit on the crank pin, tapping size for the M3 axle screw.
+# Everything else (brackets, shell ribs, cover): running fit.
+def line_type(kind, y0, y1):
+    if kind == 'M3':
+        return 'axle'
+    if y0 < pl['crank'][0] + 0.01 < y1:
+        return 'crankpin'
+    return 'link'
 
+
+JOB = {'Link': {'link': 'press', 'crankpin': 'press'},
+       'Coupler': {'link': 'slip', 'crankpin': 'press'},
+       'Crank': {'crankpin': 'slip', 'axle': 'tap'}}
+
+
+def category(name):
+    return next((c for c in JOB if name.startswith(c)), 'other')
+
+
+hole_sets = {}
+for cat in list(JOB) + ['other']:
+    hs = []
+    for kind, x, z, y0, y1 in m.pin_log:
+        job = JOB.get(cat, {}).get(line_type(kind, y0, y1), 'slip')
+        hs.append(K.cyl(D.full(D.HOLE_D[job][kind]) / 2, (x, y0 - 0.06, z), (x, y1 + 0.06, z)))
+    s_ = hs[0]
+    for h in hs[1:]:
+        s_ = K.fuse(s_, h)
+    hole_sets[cat] = s_
 NOT_PRINTED = ('BracketA',)        # axle bracket: too thin to print at 1:4; glue the strut where it enters the shell
 pieces = collections.OrderedDict()
 
 
 def add(name, shape):
-    shape = K.cut(shape, hole_all)
+    shape = K.cut(shape, hole_sets[category(name)])
     sols = shape.Solids() if hasattr(shape, 'Solids') else [shape]
     sols = [s for s in sols if s.Volume() > 1e-4]
     if len(sols) == 1:
@@ -65,6 +87,13 @@ for st in ('R', 'T'):
 iy = m.knob_y
 add('Idler', ycut(parts['Idler'], -40, iy))
 add('Knob', ycut(parts['Idler'], iy, 40))
+# cranks: the model's axle runs on through the peg and cover layers; the printed crank stops at its gear hub
+# (the M3 screw is the axle), so trim it there before the tapping hole is cut
+for n, sx in (('CrankR', 1), ('CrankL', -1)):
+    cx, cz = sx * m.C[0], m.C[1]
+    c = K.cut(parts[n], K.cyl(P['shaft_d'] / 2 + 0.01, (cx, pl['gear'][1] + 0.001, cz), (cx, pl['support'][1] + 0.5, cz)))
+    c = K.cut(c, K.cyl(P['shaft_d'] / 2 + 0.01, (cx, pl['crank'][0] - 0.5, cz), (cx, pl['crank'][0] - 0.001, cz)))
+    add(n, c)
 for n in sorted(parts):
     if n in pieces or n in NOT_PRINTED or n.startswith(('FixedShell', 'ShellRight', 'ShellLeft', 'Seal73', 'Bracket_', 'Idler')):
         continue
@@ -102,17 +131,27 @@ for (kind, x, z), spans in merged.items():
         else:
             pin_lines.append((kind, x, z, cur[0], cur[1])); cur = [s0, s1]
     pin_lines.append((kind, x, z, cur[0], cur[1]))
-# hardware: screw lengths from the logged grips
-STD = {'M2': (6, 8, 10, 12, 16, 20, 25), 'M3': (8, 10, 12, 16, 20, 25, 30)}
+# hardware. Every pivot is a 2 mm dowel pin: the longest standard length that fits inside the logged pin span,
+# centred on it (the clash checks cleared pins of that span, so a shorter pin is clear too). The crank axles
+# are M3 screws from the front through the cover into the crank hub, head on the cover's front face.
+# No nuts and no other screws: the plate layers are 0.4 mm apart, so a head or nut has nowhere to go, and the
+# two crank-pin joints sit side by side in one layer where two heads would hit each other mid-swing.
+DOWEL = (4, 5, 6, 8, 10, 12, 14, 16, 18, 20)
+M3_SCREW = (8, 10, 12, 16, 20)
 hw = collections.Counter()
+screws = []
 for kind, x, z, y0, y1 in pin_lines:
-    grip = (y1 - y0) * D.MM
-    need = grip + (2.0 if kind == 'M2' else 2.6)          # plus a nylon-insert nut
-    L = next((l for l in STD[kind] if l >= need), None)
-    if L is None:
-        print('LONG PIN', kind, round(x, 2), round(z, 2), round(grip, 1)); L = int(math.ceil(need))
-    hw[(kind, L)] += 1
-json.dump(dict(pieces=report, hardware=[[k[0], k[1], v] for k, v in sorted(hw.items())]),
+    span = (y1 - y0) * D.MM
+    if kind == 'M3':
+        # head seat on the cover's front face, tip must stay inside the crank plate
+        seat, floor = pl['support'][1], pl['crank'][0]
+        L = max(l for l in M3_SCREW if l <= (seat - floor) * D.MM - 0.3)
+        hw[('M3 button-head screw', L)] += 1
+        screws.append(('M3', L, x, z, seat, 1))
+    else:
+        L = max(l for l in DOWEL if l <= span + 1e-6)
+        hw[('2 mm dowel pin', L)] += 1
+json.dump(dict(pieces=report, hardware=[[k[0], k[1], v] for k, v in sorted(hw.items())], screws=screws),
           open(os.path.join(out, 'manifest.json'), 'w'), indent=1)
 for r in report:
     print(*r)
