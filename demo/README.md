@@ -44,7 +44,8 @@ prototype and carries no load.
 | `export_stl.py` | Writes one STL per printed piece (mm, 1:4) plus `manifest.json` with sizes and hardware |
 | `democheck.py`, `dshscan.py`, `dscan.py` | Clash checks |
 | `render_demo.py` | The animation |
-| `stl/` | The printed pieces, oriented for printing |
+| `stl/` | The 58 printed pieces, oriented for printing. Each file starts with its part number (`15-LinkTR_R_1.stl`), and the number is recessed into a flat face of the piece |
+| `label.py` | Part numbers and the recessed labels |
 | `parts-list.csv` | Pieces to print and hardware to buy |
 | `NOTES.md` | What the demo teaches about the real design |
 
@@ -54,7 +55,7 @@ Regenerate with `python3 export_stl.py stl` (CadQuery; the real library is found
 ## Printing
 
 - PLA or PETG, 0.4 mm nozzle, 0.2 mm layers; plates and gears at 100% infill or at least four
-  walls. Print the keel strip (`Seal73_*`) in TPU.
+  walls. Print the keel strip (parts 7 and 8) in TPU.
 - Holes are drawn by job. **Press holes** (2.0 mm: every hole in a link plate, and the crank-pin hole
   in each coupler) print a little small; don't drill them. Press the pin in with a vise. Try one spare
   plate first: if a pin goes in loose, a drop of thin CA in that hole only. **Running holes** (2.2 mm:
@@ -69,23 +70,15 @@ Regenerate with `python3 export_stl.py stl` (CadQuery; the real library is found
   open side down with supports, or open side up with tree supports, whichever your slicer handles
   better.
 
-## Assembly, in order
+## Part numbers and assembly
 
-1. Glue the front and rear halves of the upper shell and of each lower shell (butt joints at the
-   axle station; CA or epoxy, a strip of tape inside while it sets).
-2. Glue the bulkheads and the brackets' back plates into the upper shell. The small square pad
-   goes on the front bulkhead above the bracket plate; the standoff post later sits on it.
-3. Hang the links: each link is two plates either side of a bracket ear (front and rear stations)
-   or a printed sleeve (tail station). Press a pin through the first plate, slide on the ear, then press
-   the second plate on until the joint turns freely with no end shake.
-4. Fit each lower shell to its three link pairs (the rib sits between the plates at the front and
-   rear, behind them at the tail).
-5. Press a 6 mm pin into each outer link's arm and into the crank end of each coupler; slide each
-   coupler onto its arm pin. On the bench, fit the cranks to the cover: M3 button-head screw in from
-   the front, through the cover and boss, into the crank hub, until the crank turns freely with a
-   little end play. Do this before the cover goes in: once it's in, there's only about 13 mm in front
-   of the screw heads. Put the idler's shaft out through the nose, glue the post to the pad, then fit
-   the cover over the idler shaft, with each crank's pin hole onto its coupler's pin. Press the knob on.
-6. Glue the TPU keel strip to one shell.
-7. Turn the knob: the shells should snap shut and stay shut when you push on them, and snap open
-   and stay open. If they don't quite reach a stop, sand the boss a little.
+Every piece has a part number, in assembly order, at the front of its file name and recessed into a
+flat face (all but the four tail sleeves, part 14, and the TPU keel strips, parts 7 and 8). Pieces that
+are the same shape share a number, and any one of them fits any of their places: the 22 link plates
+(15), the 4 bracket ears (13), the 3 back plates (12), the 4 sleeves (14) and the 2 couplers (18).
+`parts-list.csv` lists every part number with its files and the hardware.
+
+Step-by-step assembly guide: [Wheel pants 1:4 demo: assembly guide](https://claude.ai/artifact/3RwAfZuW356ycVCH9dSXsP).
+In short: glue the shells and bulkheads; build each station's bracket and links on the bench; pin the
+shells on; close them and lift the whole lower assembly into the upper half, gluing the back plates to
+the bulkheads; then fit the cover with the cranks and idler, the knob, and the wheel.

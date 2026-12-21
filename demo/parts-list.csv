@@ -1,64 +1,34 @@
-Item,Qty,Type,Size (mm) / spec,Notes
-FixedShell_front,1,Print,70 x 104 x 49,
-FixedShell_rear,1,Print,70 x 172 x 49,
-ShellRight_front,1,Print,35 x 104 x 49,
-ShellRight_rear,1,Print,35 x 172 x 49,
-ShellLeft_front,1,Print,35 x 104 x 49,
-ShellLeft_rear,1,Print,35 x 172 x 49,
-Seal73_front,1,Print,6 x 95 x 34,Print in TPU
-Seal73_rear,1,Print,6 x 147 x 42,Print in TPU
-Bracket_F_plate_1,1,Print,45 x 16 x 3,
-Bracket_F_plate_2,1,Print,12 x 12 x 3,Pad for the post: glue to the front bulkhead
-Bracket_F_ear_1,1,Print,14 x 12 x 3,
-Bracket_F_ear_2,1,Print,14 x 12 x 3,
-Bracket_F_post,1,Print,6 x 6 x 28,Glue between the pad and the cover
-Bracket_F_cover,1,Print,36 x 30 x 6,Axle holes and bearing bosses: drill 3.0 mm
-Bracket_R_1,1,Print,14 x 12 x 3,
-Bracket_R_2,1,Print,14 x 12 x 3,
-Bracket_R_3,1,Print,45 x 16 x 3,
-Bracket_T_1,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
-Bracket_T_2,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
-Bracket_T_3,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
-Bracket_T_4,1,Print,6 x 6 x 3,Tail station: spacer sleeves (small) and back plate
-Bracket_T_5,1,Print,45 x 16 x 3,Tail station: spacer sleeves (small) and back plate
-Idler,1,Print,17 x 17 x 32,
-Knob,1,Print,16 x 16 x 6,Press onto the idler shaft after it is through the nose
-Axle16,1,Print,39 x 13 x 13,Wheel axle stub (glue the wheel on)
-Bulkhead17,1,Print,57 x 39 x 3,
-Bulkhead18,1,Print,60 x 44 x 3,
-BulkheadTail,1,Print,54 x 42 x 3,
-CouplerL,1,Print,15 x 11 x 3,Crank-pin hole: pin presses in. Rocker-pin hole: drill 2.0 mm
-CouplerR,1,Print,15 x 11 x 3,Crank-pin hole: pin presses in. Rocker-pin hole: drill 2.0 mm
-CrankL,1,Print,17 x 17 x 10,Supports under the gear rim. Crank-pin hole: drill 2.0 mm. Axle hole: the M3 screw taps it
-CrankR,1,Print,17 x 17 x 10,Supports under the gear rim. Crank-pin hole: drill 2.0 mm. Axle hole: the M3 screw taps it
-LinkIL_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIL_F_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIL_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIL_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIL_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIL_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIR_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIR_F_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIR_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIR_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIR_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkIR_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTL_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTL_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm. Pins press in
-LinkTL_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTL_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTL_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTL_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTR_F_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTR_F_2,1,Print,13 x 25 x 6,Link plate + rocker arm: supports under the arm. Pins press in
-LinkTR_R_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTR_R_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTR_T_1,1,Print,12 x 25 x 3,Pins press in: no drilling
-LinkTR_T_2,1,Print,12 x 25 x 3,Pins press in: no drilling
-Strut13,1,Print,60 x 8 x 76,Gear-leg stub: doubles as a handle
-Wheel15,1,Print,89 x 89 x 32,Mock tire
-2 mm dowel pin x 6 mm,4,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
-2 mm dowel pin x 10 mm,8,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
-2 mm dowel pin x 12 mm,14,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
-2 mm dowel pin x 16 mm,2,Buy,"Hardened steel, 2 mm m6 (ISO 8734 / DIN 6325)",Pressed into the link plate or coupler; ends sit inside the stack
-M3 x 12 mm button-head screw,2,Buy,"ISO 7380 (a flanged button head, ISO 7380-2, is better still)",Crank axles: through the cover into the crank hub. A socket head (ISO 4762) also fits
+Part no,Part,Qty,Type,Size (mm),Files,Notes
+1,"Upper shell, front",1,Print,70 x 104 x 49,01-FixedShell_front.stl,
+2,"Upper shell, rear",1,Print,70 x 172 x 49,02-FixedShell_rear.stl,
+3,"Right shell, front",1,Print,35 x 104 x 49,03-ShellRight_front.stl,
+4,"Right shell, rear",1,Print,35 x 172 x 49,04-ShellRight_rear.stl,
+5,"Left shell, front",1,Print,35 x 104 x 49,05-ShellLeft_front.stl,
+6,"Left shell, rear",1,Print,35 x 172 x 49,06-ShellLeft_rear.stl,
+7,"Keel strip, front (TPU)",1,Print,6 x 95 x 34,07-Seal73_front.stl,Print in TPU. Glues to the left shell
+8,"Keel strip, rear (TPU)",1,Print,6 x 147 x 42,08-Seal73_rear.stl,Print in TPU. Glues to the left shell
+9,Front bulkhead,1,Print,57 x 39 x 3,09-Bulkhead17.stl,
+10,Rear bulkhead,1,Print,60 x 44 x 3,10-Bulkhead18.stl,
+11,Tail bulkhead,1,Print,54 x 42 x 3,11-BulkheadTail.stl,
+12,Bracket back plate,3,Print,45 x 16 x 3,12-Bracket_F_plate_1.stl 12-Bracket_R_3.stl 12-Bracket_T_5.stl,Same part at all three stations. Holes: drill 2.0 mm
+13,Bracket ear,4,Print,14 x 12 x 3,13-Bracket_F_ear_1.stl 13-Bracket_F_ear_2.stl 13-Bracket_R_1.stl 13-Bracket_R_2.stl,Same part at front and rear stations (flip for the other side). Holes: drill 2.0 mm
+14,Tail sleeve,4,Print,6 x 6 x 3,14-Bracket_T_1.stl 14-Bracket_T_2.stl 14-Bracket_T_3.stl 14-Bracket_T_4.stl,Too small for a number: the four small rings
+15,Link plate,22,Print,12 x 25 x 3,15-LinkIL_F_1.stl 15-LinkIL_F_2.stl 15-LinkIL_R_1.stl 15-LinkIL_R_2.stl 15-LinkIL_T_1.stl 15-LinkIL_T_2.stl 15-LinkIR_F_1.stl 15-LinkIR_F_2.stl 15-LinkIR_R_1.stl 15-LinkIR_R_2.stl 15-LinkIR_T_1.stl 15-LinkIR_T_2.stl 15-LinkTL_F_1.stl 15-LinkTL_R_1.stl 15-LinkTL_R_2.stl 15-LinkTL_T_1.stl 15-LinkTL_T_2.stl 15-LinkTR_F_1.stl 15-LinkTR_R_1.stl 15-LinkTR_R_2.stl 15-LinkTR_T_1.stl 15-LinkTR_T_2.stl,All 22 are the same part (flip as needed). Holes press-fit: no drilling
+16,Right outer front link (with rocker arm),1,Print,13 x 25 x 6,16-LinkTR_F_2.stl,Link plate + rocker arm: supports under the arm. Pins press in
+17,Left outer front link (with rocker arm),1,Print,13 x 25 x 6,17-LinkTL_F_2.stl,Link plate + rocker arm: supports under the arm. Pins press in
+18,Coupler,2,Print,15 x 11 x 3,18-CouplerL.stl 18-CouplerR.stl,Crank-pin hole: pin presses in. Rocker-pin hole: drill 2.0 mm
+19,Right crank,1,Print,17 x 17 x 10,19-CrankR.stl,Supports under the gear rim. Crank-pin hole: drill 2.0 mm. Axle hole: the M3 screw taps it
+20,Left crank,1,Print,17 x 17 x 10,20-CrankL.stl,Supports under the gear rim. Crank-pin hole: drill 2.0 mm. Axle hole: the M3 screw taps it
+21,Front cover,1,Print,36 x 30 x 6,21-Bracket_F_cover.stl,Axle holes and bearing bosses: drill 3.0 mm
+22,Pad,1,Print,12 x 12 x 3,22-Bracket_F_plate_2.stl,"Glues to the front of the front bulkhead, under the post"
+23,Post,1,Print,6 x 6 x 28,23-Bracket_F_post.stl,Glues between the pad and the back of the cover
+24,Idler (gear and shaft),1,Print,17 x 17 x 32,24-Idler.stl,Shaft should turn freely in the cover and the nose: sand it if tight
+25,Knob,1,Print,16 x 16 x 6,25-Knob.stl,Glues onto the end of the idler shaft
+26,Wheel,1,Print,89 x 89 x 32,26-Wheel15.stl,Mock tire
+27,Axle,1,Print,39 x 13 x 13,27-Axle16.stl,Wheel axle stub (glue the wheel on)
+28,Strut,1,Print,60 x 8 x 76,28-Strut13.stl,Gear-leg stub: doubles as a handle
+,2 mm dowel pin x 6 mm,4,Buy,,,"Hardened steel, 2 mm m6 (DIN 6325 / ISO 8734). Plain, no head"
+,2 mm dowel pin x 10 mm,8,Buy,,,"Hardened steel, 2 mm m6 (DIN 6325 / ISO 8734). Plain, no head"
+,2 mm dowel pin x 12 mm,14,Buy,,,"Hardened steel, 2 mm m6 (DIN 6325 / ISO 8734). Plain, no head"
+,2 mm dowel pin x 16 mm,2,Buy,,,"Hardened steel, 2 mm m6 (DIN 6325 / ISO 8734). Plain, no head"
+,M3 x 12 mm button-head screw,2,Buy,,,ISO 7380 (flanged ISO 7380-2 is better). Crank axles

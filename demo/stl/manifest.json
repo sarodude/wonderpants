@@ -5,406 +5,696 @@
    69.6,
    104.4,
    49.3,
-   "OK"
+   "OK",
+   1,
+   "Upper shell, front",
+   "01-FixedShell_front.stl",
+   "side",
+   5.0
   ],
   [
    "FixedShell_rear",
    69.7,
    171.9,
    49.4,
-   "OK"
+   "OK",
+   2,
+   "Upper shell, rear",
+   "02-FixedShell_rear.stl",
+   "bottom",
+   5.0
   ],
   [
    "ShellRight_front",
    34.6,
    104.4,
    49.0,
-   "OK"
+   "OK",
+   3,
+   "Right shell, front",
+   "03-ShellRight_front.stl",
+   "top",
+   5.0
   ],
   [
    "ShellRight_rear",
    34.7,
    171.9,
    49.1,
-   "OK"
+   "OK",
+   4,
+   "Right shell, rear",
+   "04-ShellRight_rear.stl",
+   "side",
+   5.0
   ],
   [
    "ShellLeft_front",
    34.6,
    104.4,
    48.9,
-   "OK"
+   "OK",
+   5,
+   "Left shell, front",
+   "05-ShellLeft_front.stl",
+   "top",
+   5.0
   ],
   [
    "ShellLeft_rear",
    34.7,
    171.9,
    49.1,
-   "OK"
+   "OK",
+   6,
+   "Left shell, rear",
+   "06-ShellLeft_rear.stl",
+   "side",
+   5.0
   ],
   [
    "Seal73_front",
    5.7,
    95.4,
    33.5,
-   "OK"
+   "OK",
+   7,
+   "Keel strip, front (TPU)",
+   "07-Seal73_front.stl",
+   "none",
+   0
   ],
   [
    "Seal73_rear",
    5.7,
    146.8,
    41.5,
-   "OK"
+   "OK",
+   8,
+   "Keel strip, rear (TPU)",
+   "08-Seal73_rear.stl",
+   "none",
+   0
   ],
   [
    "Bracket_F_plate_1",
    44.8,
    15.9,
    3.0,
-   "OK"
+   "OK",
+   12,
+   "Bracket back plate",
+   "12-Bracket_F_plate_1.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_F_plate_2",
    12.0,
    12.0,
    3.0,
-   "OK"
+   "OK",
+   22,
+   "Pad",
+   "22-Bracket_F_plate_2.stl",
+   "bottom",
+   5.0
   ],
   [
    "Bracket_F_ear_1",
    13.6,
    12.1,
    3.0,
-   "OK"
+   "OK",
+   13,
+   "Bracket ear",
+   "13-Bracket_F_ear_1.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_F_ear_2",
    13.6,
    12.1,
    3.0,
-   "OK"
+   "OK",
+   13,
+   "Bracket ear",
+   "13-Bracket_F_ear_2.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_F_post",
    6.0,
    6.0,
    27.6,
-   "OK"
+   "OK",
+   23,
+   "Post",
+   "23-Bracket_F_post.stl",
+   "side",
+   4.0
   ],
   [
    "Bracket_F_cover",
    36.4,
    30.5,
    6.4,
-   "OK"
+   "OK",
+   21,
+   "Front cover",
+   "21-Bracket_F_cover.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_R_1",
    13.6,
    12.1,
    3.0,
-   "OK"
+   "OK",
+   13,
+   "Bracket ear",
+   "13-Bracket_R_1.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_R_2",
    13.6,
    12.1,
    3.0,
-   "OK"
+   "OK",
+   13,
+   "Bracket ear",
+   "13-Bracket_R_2.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_R_3",
    44.8,
    15.9,
    3.0,
-   "OK"
+   "OK",
+   12,
+   "Bracket back plate",
+   "12-Bracket_R_3.stl",
+   "top",
+   5.0
   ],
   [
    "Bracket_T_1",
    5.6,
    5.6,
    3.0,
-   "OK"
+   "OK",
+   14,
+   "Tail sleeve",
+   "14-Bracket_T_1.stl",
+   "none",
+   0
   ],
   [
    "Bracket_T_2",
    5.6,
    5.6,
    3.0,
-   "OK"
+   "OK",
+   14,
+   "Tail sleeve",
+   "14-Bracket_T_2.stl",
+   "none",
+   0
   ],
   [
    "Bracket_T_3",
    5.6,
    5.6,
    3.0,
-   "OK"
+   "OK",
+   14,
+   "Tail sleeve",
+   "14-Bracket_T_3.stl",
+   "none",
+   0
   ],
   [
    "Bracket_T_4",
    5.6,
    5.6,
    3.0,
-   "OK"
+   "OK",
+   14,
+   "Tail sleeve",
+   "14-Bracket_T_4.stl",
+   "none",
+   0
   ],
   [
    "Bracket_T_5",
    44.8,
    15.9,
    3.0,
-   "OK"
+   "OK",
+   12,
+   "Bracket back plate",
+   "12-Bracket_T_5.stl",
+   "top",
+   5.0
   ],
   [
    "Idler",
    16.6,
    16.6,
    31.7,
-   "OK"
+   "OK",
+   24,
+   "Idler (gear and shaft)",
+   "24-Idler.stl",
+   "bottom",
+   5.0
   ],
   [
    "Knob",
    16.0,
    16.0,
    6.0,
-   "OK"
+   "OK",
+   25,
+   "Knob",
+   "25-Knob.stl",
+   "top",
+   5.0
   ],
   [
    "CrankR",
    16.6,
    16.6,
    9.6,
-   "OK"
+   "OK",
+   19,
+   "Right crank",
+   "19-CrankR.stl",
+   "top",
+   3.0
   ],
   [
    "CrankL",
    16.6,
    16.6,
    9.6,
-   "OK"
+   "OK",
+   20,
+   "Left crank",
+   "20-CrankL.stl",
+   "top",
+   2.6
   ],
   [
    "Axle16",
    38.7,
    12.7,
    12.7,
-   "OK"
+   "OK",
+   27,
+   "Axle",
+   "27-Axle16.stl",
+   "side",
+   5.0
   ],
   [
    "Bulkhead17",
    56.6,
    38.9,
    3.2,
-   "OK"
+   "OK",
+   9,
+   "Front bulkhead",
+   "09-Bulkhead17.stl",
+   "top",
+   5.0
   ],
   [
    "Bulkhead18",
    59.5,
    44.4,
    3.2,
-   "OK"
+   "OK",
+   10,
+   "Rear bulkhead",
+   "10-Bulkhead18.stl",
+   "top",
+   5.0
   ],
   [
    "BulkheadTail",
    53.6,
    41.6,
    3.2,
-   "OK"
+   "OK",
+   11,
+   "Tail bulkhead",
+   "11-BulkheadTail.stl",
+   "top",
+   5.0
   ],
   [
    "CouplerL",
    14.6,
    11.3,
    3.0,
-   "OK"
+   "OK",
+   18,
+   "Coupler",
+   "18-CouplerL.stl",
+   "bottom",
+   3.5
   ],
   [
    "CouplerR",
    14.6,
    11.3,
    3.0,
-   "OK"
+   "OK",
+   18,
+   "Coupler",
+   "18-CouplerR.stl",
+   "bottom",
+   3.5
   ],
   [
    "LinkIL_F_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIL_F_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIL_F_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIL_F_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIL_R_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIL_R_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIL_R_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIL_R_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIL_T_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIL_T_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIL_T_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIL_T_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIR_F_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIR_F_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIR_F_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIR_F_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIR_R_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIR_R_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIR_R_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIR_R_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIR_T_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIR_T_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkIR_T_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkIR_T_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTL_F_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTL_F_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTL_F_2",
    12.9,
    25.0,
    6.4,
-   "OK"
+   "OK",
+   17,
+   "Left outer front link (with rocker arm)",
+   "17-LinkTL_F_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTL_R_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTL_R_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTL_R_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTL_R_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTL_T_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTL_T_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTL_T_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTL_T_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTR_F_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTR_F_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTR_F_2",
    12.9,
    25.0,
    6.4,
-   "OK"
+   "OK",
+   16,
+   "Right outer front link (with rocker arm)",
+   "16-LinkTR_F_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTR_R_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTR_R_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTR_R_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTR_R_2.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTR_T_1",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTR_T_1.stl",
+   "top",
+   4.0
   ],
   [
    "LinkTR_T_2",
    11.6,
    24.8,
    3.0,
-   "OK"
+   "OK",
+   15,
+   "Link plate",
+   "15-LinkTR_T_2.stl",
+   "top",
+   4.0
   ],
   [
    "Strut13",
    59.5,
    7.6,
    75.7,
-   "OK"
+   "OK",
+   28,
+   "Strut",
+   "28-Strut13.stl",
+   "side",
+   3.5
   ],
   [
    "Wheel15",
    88.9,
    88.9,
    31.8,
-   "OK"
+   "OK",
+   26,
+   "Wheel",
+   "26-Wheel15.stl",
+   "top",
+   5.0
   ]
  ],
  "hardware": [

@@ -4,6 +4,7 @@ import math, os, sys, json, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import demo_lib as D
+import label
 import cadquery as cq
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'stl')
@@ -111,9 +112,15 @@ for name, s in pieces.items():
         s = s.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90 if name.startswith('Bracket_F_cover') else 90)
     bb = s.BoundingBox()
     s = s.translate(cq.Vector(-bb.xmin, -bb.ymin, -bb.zmin))
-    cq.exporters.export(s, os.path.join(out, name + '.stl'), tolerance=0.02, angularTolerance=0.1)
+    # part number: recessed into a flat face, and at the front of the file name
+    no, pname = label.part_of(name)
+    s, lab = label.add_label(s, str(no))
+    fname = '%02d-%s.stl' % (no, name)
+    cq.exporters.export(s, os.path.join(out, fname), tolerance=0.02, angularTolerance=0.1)
     dims = sorted((bb.xlen, bb.ylen, bb.zlen))
-    report.append((name, round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1), 'OK' if dims[-1] <= 215 else 'TOO BIG'))
+    report.append((name, round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1), 'OK' if dims[-1] <= 215 else 'TOO BIG',
+                   no, pname, fname, (lab or {}).get('face', 'none'), (lab or {}).get('h', 0)))
+    print('%-18s part %2d  label %s' % (name, no, lab), flush=True)
 
 # hardware: one screw per pin line (collinear pins that overlap or touch are one screw)
 merged = collections.defaultdict(list)
