@@ -56,6 +56,8 @@ HOLE_CLEAR = full(0.2)                # diametral clearance on the idler shaft h
 HOLE_D = {'press': {'M2': 2.0},                     # dowel into a link plate: prints a little under, press in
           'slip': {'M2': 2.2, 'M3': 3.2},           # running fit: drill 2.0 / 3.0 mm, then work the pin in
           'tap': {'M2': 1.7, 'M3': 2.6}}            # screw cuts its own thread in the crank
+RIDGE_H = full(0.8)                   # bulkhead stop ridges inside the upper shell: height off the skin
+RIDGE_W = full(1.2)                   # and width along the pant
 AXLE_BOSS_R = full(2.5)               # bearing boss round each crank axle on the cover, in the peg layer
 GEAR_N = 17
 GEAR_BACKLASH = full(0.15)
@@ -223,6 +225,16 @@ class DemoModel(L.Model):
         parts['Bracket_T'] = bt
         ix, iz = self.idler_c
         parts['FixedShell'] = K.cut(parts['FixedShell'], self.cyl(full(2.5) + HOLE_CLEAR, (ix, pl['gear'][0], iz), (ix, self.knob_y, iz)))
+        # bulkhead stops: a ridge round the inside of the upper shell's skin at each bulkhead, on the side away
+        # from that station's back plate, so each bulkhead is pushed against its ridge and glued there
+        p = self.P
+        inner_st = self.stations[1:-1]
+        band = K.cut(self.loft(p['shell_t'], inner_st), self.loft(p['shell_t'] + RIDGE_H, inner_st))
+        for y0, y1 in ((p['bh17_y'] - RIDGE_W, p['bh17_y']),                                   # behind the front bulkhead
+                       (p['bh18_y'] + p['bh_t'], p['bh18_y'] + p['bh_t'] + RIDGE_W),            # in front of the rear one
+                       (p['tail_station_y'] + p['bh_t'], p['tail_station_y'] + p['bh_t'] + RIDGE_W)):   # in front of the tail one
+            ridge = K.common(band, self.box(-30, 30, y0, y1, self.zs + 0.001, 40))
+            parts['FixedShell'] = self.U(parts['FixedShell'], ridge)
         return parts
 
 
